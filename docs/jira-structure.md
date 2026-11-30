@@ -2,6 +2,25 @@
 
 Mô phỏng đúng cách tổ chức trong seminar: **Epic → User Story → Test case (sub-task)**.
 
+## Đã tạo thật trên Jira
+
+Project **seminar-testing** (key `SEM`) trên `quantrungthanh73.atlassian.net`.
+Mở board: https://quantrungthanh73.atlassian.net/jira/software/projects/SEM/boards
+
+| Jira key | Loại | Tên |
+|---|---|---|
+| SEM-1 | Epic | Automation Testing Seminar |
+| SEM-2 | Story | US01 - Login function |
+| SEM-3 | Story | US02 - View products |
+| SEM-4 | Story | US03 - Add to cart |
+| SEM-5 | Story | US04 - Checkout |
+| SEM-6 | Sub-task | ATS7 - Verify login successful |
+| SEM-7 | Sub-task | ATS8 - Verify login fail (locked out) |
+| SEM-8 | Sub-task | ATS8b - Verify login fail (invalid) |
+| SEM-9 | Sub-task | ATS9 - Verify product list displayed |
+| SEM-10 | Sub-task | ATS12 - Add product to cart |
+| SEM-11 | Sub-task | ATS15 - Verify checkout successful (e2e) |
+
 ## Epic
 
 > **Automation Testing Seminar** — Xây dựng quy trình kiểm thử tự động end-to-end cho website saucedemo.com.

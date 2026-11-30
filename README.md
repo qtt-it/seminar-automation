@@ -68,5 +68,10 @@ Xem chi tiết ở [docs/jira-structure.md](docs/jira-structure.md).
 
 ## Tài liệu thuyết trình
 
-- Dàn ý slide + kịch bản demo: [docs/slide-outline.md](docs/slide-outline.md)
+- Dàn ý slide: [docs/slide-outline.md](docs/slide-outline.md)
+- **Lời thoại quay video (đọc theo từng cảnh)**: [docs/demo-script.md](docs/demo-script.md)
 - Hướng dẫn quay video seminar: [docs/recording-guide.md](docs/recording-guide.md)
+
+## Kết quả test
+
+6/6 test case pass (login, products, cart, checkout) — chạy `npm test` để tự kiểm chứng.

@@ -2,6 +2,8 @@
 
 Mục tiêu: quay 1 video demo liền mạch 8–12 phút, giống bố cục bài seminar mẫu.
 
+> 📜 **Lời thoại chi tiết từng cảnh** (đọc theo khi quay): [demo-script.md](demo-script.md)
+
 ## 1. Chuẩn bị
 
 - **Phần mềm quay màn hình** (miễn phí):
