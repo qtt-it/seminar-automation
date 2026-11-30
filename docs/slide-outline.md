@@ -3,9 +3,10 @@
 Thời lượng gợi ý: **8–12 phút**. Mỗi mục là 1–2 slide.
 
 ## Slide 1 — Mở đầu
-- Tên đề tài: **Automation Testing — Xây dựng quy trình kiểm thử tự động hoàn chỉnh**.
+- Tên đề tài: **Kiểm thử web tự động và các công cụ** (Web based Automation Testing and Tools).
+- Bài báo nguồn: **Sharma & Angmo (2014)**, IJCSIT Vol. 5(1), 908–912.
 - Thành viên nhóm, mã số sinh viên.
-- Mục tiêu: từ quản lý yêu cầu → viết automation → chạy CI → sinh report.
+- Mục tiêu: hiểu kiểm thử web tự động + khảo sát công cụ, minh họa bằng demo Playwright (quản lý yêu cầu → viết test → CI → report).
 
 ## Slide 2 — Nội dung trình bày (mục lục)
 1. Khái niệm Manual test vs Automation test.
@@ -25,7 +26,8 @@ Yêu cầu → User Story (Jira) → Test case → Automation test (Playwright)
    → Push code (GitHub) → CI chạy (GitHub Actions) → Report + Screenshot
 ```
 
-## Slide 5 — Tech stack
+## Slide 5 — Tech stack & bức tranh công cụ
+- **Thế hệ công cụ:** Selenium (2014, bài báo) → Cypress → **Playwright** (nay). Cùng ý tưởng điều khiển trình duyệt bằng code, công cụ mới tích hợp sẵn báo cáo & bằng chứng.
 - **Jira Cloud**: quản lý Epic / User Story / Test case, priority, status.
 - **GitHub**: quản lý source code automation, mỗi test case gắn 1 key (ATS7, ATS8, ATS15...).
 - **Playwright**: framework test web — mở trang, nhập dữ liệu, click, verify URL/message, chụp screenshot, sinh HTML report, chạy headless.
@@ -56,3 +58,9 @@ Yêu cầu → User Story (Jira) → Test case → Automation test (Playwright)
 - Automation giúp: chạy nhanh, lặp lại, phát hiện lỗi sớm, có bằng chứng (report).
 - Hạn chế: chi phí viết ban đầu, cần bảo trì khi UI đổi.
 - Q&A.
+
+## Slide 12 — Tài liệu tham khảo
+- [1] Sharma, M. & Angmo, R. (2014). *Web based Automation Testing and Tools*. IJCSIT, 5(1), 908–912.
+- [2] Angmo, R. & Sharma, M. (2014). *Selenium Tool: A Web based Automation Testing Framework*. IJETCAS.
+- [3] Bruns, A. et al. (2009). *Web Application Tests with Selenium*. IEEE Software, 26(5), 88–91.
+- [4] Selenium Docs — selenium.dev · [5] Playwright Docs — playwright.dev

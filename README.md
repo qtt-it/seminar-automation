@@ -1,4 +1,6 @@
-# Seminar - Automation Testing với Playwright
+# Seminar - Kiểm thử web tự động và các công cụ
+
+**Môn Kiểm thử phần mềm.** Đề tài dựa trên bài báo **Sharma & Angmo (2014), *Web based Automation Testing and Tools*** (IJCSIT 5(1), 908–912). Repo này là phần **demo minh họa** cho báo cáo.
 
 Dự án demo quy trình kiểm thử tự động hoàn chỉnh: **quản lý yêu cầu (Jira) → viết automation test (Playwright) → quản lý code (GitHub) → chạy CI (GitHub Actions) → sinh report + screenshot**.
 
@@ -66,8 +68,9 @@ Report HTML nằm ở thư mục `playwright-report/`, screenshot/video/trace n�
 
 Xem chi tiết ở [docs/jira-structure.md](docs/jira-structure.md).
 
-## Tài liệu thuyết trình
+## Tài liệu seminar
 
+- **Báo cáo học thuật (bản thảo, bám bài báo #17)**: [docs/report.md](docs/report.md)
 - Dàn ý slide: [docs/slide-outline.md](docs/slide-outline.md)
 - **Lời thoại quay video (đọc theo từng cảnh)**: [docs/demo-script.md](docs/demo-script.md)
 - Hướng dẫn quay video seminar: [docs/recording-guide.md](docs/recording-guide.md)

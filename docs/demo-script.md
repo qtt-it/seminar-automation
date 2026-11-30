@@ -9,11 +9,11 @@ Tổng thời lượng mục tiêu: **~10–12 phút**. Bạn cứ đọc tự n
 ## Cảnh 1 — Mở đầu (0:00 – 1:00)
 **[THAO TÁC: mở slide tiêu đề]**
 
-"Xin chào thầy/cô và các bạn. Em tên là Quân Trung Thành. Hôm nay em trình bày đề tài seminar về **Automation Testing** — tức kiểm thử tự động.
+"Xin chào thầy/cô và các bạn. Em tên là Quân Trung Thành. Hôm nay em trình bày đề tài seminar **Kiểm thử web tự động và các công cụ**, dựa trên bài báo của **Sharma và Angmo năm 2014** — *Web based Automation Testing and Tools*.
 
-Mục tiêu của bài là xây dựng một **quy trình kiểm thử tự động hoàn chỉnh**: từ quản lý yêu cầu, viết test tự động, quản lý code, chạy build trên CI, cho đến sinh báo cáo.
+Mục tiêu của bài là tìm hiểu **kiểm thử web tự động**: vai trò của nó trong bảo đảm chất lượng, các công cụ tiêu biểu, và minh họa bằng một **quy trình hoàn chỉnh** — từ quản lý yêu cầu, viết test tự động, chạy CI, cho đến sinh báo cáo.
 
-Nội dung gồm 5 phần: khái niệm, bộ công cụ, quản lý test trên Jira, demo chạy test tự động, và xem báo cáo."
+Nội dung gồm: khái niệm, khảo sát công cụ, quản lý test trên Jira, demo chạy test tự động, và xem báo cáo."
 
 ---
 
