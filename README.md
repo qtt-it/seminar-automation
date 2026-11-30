@@ -1,0 +1,72 @@
+# Seminar - Automation Testing với Playwright
+
+Dự án demo quy trình kiểm thử tự động hoàn chỉnh: **quản lý yêu cầu (Jira) → viết automation test (Playwright) → quản lý code (GitHub) → chạy CI (GitHub Actions) → sinh report + screenshot**.
+
+Website dùng để test: **https://www.saucedemo.com** (trang demo công khai của Sauce Labs).
+
+## Công nghệ
+
+| Thành phần | Công cụ |
+|---|---|
+| Ngôn ngữ | JavaScript (Node.js) |
+| Automation framework | Playwright Test |
+| Quản lý test case / yêu cầu | Jira Cloud |
+| Quản lý source code | GitHub |
+| CI/CD | GitHub Actions |
+| Report | Playwright HTML report + screenshot |
+
+## Cấu trúc thư mục
+
+```
+seminar-automation/
+├── data/users.js            # Dữ liệu test (tài khoản, thông tin checkout)
+├── pages/                   # Page Object Model - mỗi trang 1 file
+│   ├── LoginPage.js
+│   ├── InventoryPage.js
+│   ├── CartPage.js
+│   └── CheckoutPage.js
+├── tests/                   # Các test case
+│   ├── login.spec.js        # ATS7, ATS8  - đăng nhập
+│   ├── products.spec.js     # ATS9        - danh sách sản phẩm
+│   ├── cart.spec.js         # ATS12       - thêm vào giỏ
+│   └── checkout.spec.js     # ATS15       - thanh toán (end-to-end)
+├── .github/workflows/playwright.yml   # CI chạy test tự động
+├── playwright.config.js     # Cấu hình: headless, screenshot, report
+├── docs/                    # Jira, slide, hướng dẫn quay video
+└── package.json
+```
+
+## Cài đặt (chạy 1 lần)
+
+Cần cài **Node.js 18 trở lên** trước (https://nodejs.org).
+
+```bash
+npm install
+npx playwright install --with-deps chromium
+```
+
+## Chạy test
+
+```bash
+npm test                 # chạy toàn bộ test (headless)
+npm run test:headed      # chạy và xem trình duyệt thật (dùng khi quay video demo)
+npm run test:login       # chạy riêng nhóm login
+npm run test:checkout    # chạy riêng luồng checkout
+```
+
+## Xem report
+
+```bash
+npm run report
+```
+
+Report HTML nằm ở thư mục `playwright-report/`, screenshot/video/trace nằm ở `test-results/`.
+
+## Ánh xạ test case <-> Jira
+
+Xem chi tiết ở [docs/jira-structure.md](docs/jira-structure.md).
+
+## Tài liệu thuyết trình
+
+- Dàn ý slide + kịch bản demo: [docs/slide-outline.md](docs/slide-outline.md)
+- Hướng dẫn quay video seminar: [docs/recording-guide.md](docs/recording-guide.md)

@@ -1,0 +1,18 @@
+{
+  "name": "seminar-automation",
+  "version": "1.0.0",
+  "description": "Automation Testing Seminar - Playwright + saucedemo.com",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:login": "playwright test tests/login.spec.js",
+    "test:checkout": "playwright test tests/checkout.spec.js",
+    "report": "playwright show-report",
+    "install:browsers": "playwright install --with-deps chromium"
+  },
+  "keywords": ["automation", "testing", "playwright", "seminar", "saucedemo"],
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}
