@@ -23,18 +23,20 @@ Mở board: https://quantrungthanh73.atlassian.net/jira/software/projects/SEM/bo
 
 ## Epic
 
-> **Automation Testing Seminar** — Xây dựng quy trình kiểm thử tự động end-to-end cho website saucedemo.com.
+> **Automation Testing Seminar** — Xây dựng quy trình kiểm thử tự động end-to-end cho ứng dụng web do nhóm tự xây (Next.js).
 
 ## User Story & Test case
 
-| User Story | Test case (key) | Mô tả | Loại | File test |
+| User Story | Test case | Mô tả | Loại | File test |
 |---|---|---|---|---|
-| **US01 - Login function** | ATS7  | Verify login successful | Positive | `tests/login.spec.js` |
-|                           | ATS8  | Verify login fail (locked out user) | Negative | `tests/login.spec.js` |
-|                           | ATS8b | Verify login fail (sai thông tin) | Negative | `tests/login.spec.js` |
-| **US02 - View products**  | ATS9  | Verify product list hiển thị đủ 6 sản phẩm | Positive | `tests/products.spec.js` |
-| **US03 - Add to cart**    | ATS12 | Verify thêm sản phẩm cập nhật giỏ hàng | Positive | `tests/cart.spec.js` |
-| **US04 - Checkout**       | ATS15 | Verify checkout thành công (end-to-end) | Positive | `tests/checkout.spec.js` |
+| **US01 - Login function** | ATS7  | Đăng nhập đúng tài khoản `demo` / `demo123` | Positive | `tests/login.spec.ts` |
+|                           | ATS8  | Đăng nhập sai mật khẩu, hiện thông báo lỗi | Negative | `tests/login.spec.ts` |
+|                           | ATS8b | (chưa tự động hoá — dự phòng cho ca lỗi khác) | Negative | — |
+| **US02 - View products**  | ATS9  | Danh sách hiển thị đủ 6 sản phẩm | Positive | `tests/products.spec.ts` |
+| **US03 - Add to cart**    | ATS12 | Thêm sản phẩm thì số trên giỏ hàng tăng | Positive | `tests/products.spec.ts` |
+| **US04 - Checkout**       | ATS15 | Thanh toán thành công (end-to-end) | Positive | `tests/checkout.spec.ts` |
+
+> Lưu ý: tiêu đề ATS8 trên Jira ghi "locked out" theo bài demo gốc, nhưng ứng dụng tự xây không có tài khoản bị khoá, nên test ATS8 kiểm tra **sai mật khẩu**. ATS8b hiện chưa có test tự động — nếu cần đủ 6/6 thì bổ sung một ca lỗi nữa (ví dụ để trống mật khẩu).
 
 ## Các field nên điền trên mỗi test case (sub-task)
 

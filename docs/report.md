@@ -65,16 +65,18 @@ Công cụ điều khiển trình duyệt thay con người: mở trang → đ�
 
 ## 5. Demo minh họa
 
-**Mục tiêu:** minh họa một quy trình kiểm thử web tự động hoàn chỉnh cho website mẫu `saucedemo.com`.
+**Mục tiêu:** minh họa một quy trình kiểm thử web tự động hoàn chỉnh trên một **ứng dụng web do nhóm tự xây**, thay vì kiểm thử một website của bên thứ ba.
 
-- **Công cụ:** Playwright + Node.js; tổ chức theo **Page Object Model** (mỗi trang một lớp).
+- **Ứng dụng được kiểm thử:** trang bán hàng mini viết bằng **Next.js** (App Router) + TypeScript; giao diện React + Tailwind + component shadcn; backend là **API routes** ngay trong Next (đăng nhập, sản phẩm, giỏ hàng, thanh toán) với dữ liệu lưu trong bộ nhớ.
+- **Công cụ kiểm thử:** Playwright + Node.js.
 - **Phạm vi test:** Đăng nhập (thành công/thất bại), xem danh sách sản phẩm, thêm vào giỏ, thanh toán (end-to-end).
 - **Quản lý yêu cầu:** Jira — Epic → User Story → test case (ATS7, ATS8, ATS9, ATS12, ATS15).
 - **CI/CD:** GitHub Actions tự chạy test khi push/pull request.
-- **Bằng chứng:** báo cáo HTML + ảnh chụp màn hình từng bước; video/trace khi lỗi.
-- **Kết quả:** 6/6 test case pass trong ~12 giây.
+- **Bằng chứng:** báo cáo HTML + ảnh chụp toàn trang cho **từng test case**, trong đó vùng được kiểm chứng được **khoanh ô đỏ** tự động; kèm trace để truy lỗi.
+- **Công bố:** trang bằng chứng công khai tại https://qtt-it.github.io/seminar-automation/ (tự cập nhật sau mỗi lần CI chạy).
+- **Kết quả:** 5/5 test case pass trong ~30 giây (gồm cả bước build và khởi động ứng dụng).
 
-**Liên hệ với bài báo:** demo hiện thực đúng luận điểm của [1] — tự động hóa giúp regression nhanh, lặp lại được và có bằng chứng; đồng thời cho thấy công cụ đã tiến hóa từ 2014 (Selenium) đến nay (Playwright).
+**Liên hệ với bài báo:** demo hiện thực đúng luận điểm của [1] — tự động hóa giúp regression nhanh, lặp lại được và có bằng chứng; đồng thời cho thấy công cụ đã tiến hóa từ 2014 (Selenium) đến nay (Playwright, với khả năng tự sinh ảnh chụp và báo cáo sẵn có).
 
 _(Mã nguồn: `github.com/qtt-it/seminar-automation`; cấu trúc & cách chạy trong `README.md`.)_
 

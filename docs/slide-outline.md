@@ -34,22 +34,22 @@ Yêu cầu → User Story (Jira) → Test case → Automation test (Playwright)
 - **GitHub Actions**: CI — tự chạy test khi push / pull request.
 
 ## Slide 6 — Phạm vi demo
-- Website: **saucedemo.com**.
+- Ứng dụng kiểm thử: **trang bán hàng mini do nhóm tự xây** bằng Next.js (frontend + API routes).
 - Luồng test: login → xem sản phẩm → add to cart → checkout.
 
 ## Slide 7 — Demo Jira (nói khi chuyển màn hình)
 > "Em mở Jira. Đây là Epic **Automation Testing Seminar**. Dưới là 4 User Story: Login, Products, Add to cart, Checkout. Mỗi story có các test case dạng sub-task như ATS7, ATS8, ATS15 — kèm test step, priority, status."
 
 ## Slide 8 — Demo code & chạy test (kịch bản)
-> "Đây là source code trên GitHub. Em dùng Playwright, tổ chức theo Page Object Model. Giờ em chạy lệnh `npm test`..."
-- Chạy `npm run test:headed` để khán giả thấy trình duyệt tự thao tác.
+> "Đây là source code trên GitHub. Ứng dụng viết bằng Next.js, phần kiểm thử dùng Playwright. Giờ em chạy lệnh `npm test`..."
+- Chạy `npx playwright test --headed` để khán giả thấy trình duyệt tự thao tác.
 - Chỉ ra test **ATS15 checkout** chạy full flow từ đăng nhập đến đặt hàng thành công.
 
 ## Slide 9 — Demo CI (GitHub Actions)
 > "Khi em push code lên GitHub, GitHub Actions tự động chạy lại toàn bộ test trên cloud, không cần cài gì trên máy chủ."
 - Mở tab **Actions** trên GitHub, chỉ job xanh (pass).
 
-## Slide 10 — Report & Evidence
+## Slide 10 — Report & Evidence (trang công khai)
 - Chạy `npm run report`, mở HTML report.
 - Chỉ screenshot từng bước, số test pass/fail, thời gian chạy.
 - Trên CI: report được lưu thành **artifact** để tải về.
