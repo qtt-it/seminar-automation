@@ -1,80 +1,68 @@
-# Seminar - Kiểm thử web tự động và các công cụ
+# Seminar - Web based Automation Testing and Tools
 
-**Môn Kiểm thử phần mềm.** Đề tài dựa trên bài báo **Sharma & Angmo (2014), *Web based Automation Testing and Tools*** (IJCSIT 5(1), 908–912). Repo này là phần **demo minh họa** cho báo cáo.
+Demo project for the Software Testing seminar, based on Sharma & Angmo (2014),
+*Web based Automation Testing and Tools* (IJCSIT 5(1), 908-912).
 
-Dự án demo quy trình kiểm thử tự động hoàn chỉnh: **quản lý yêu cầu (Jira) → viết automation test (Playwright) → quản lý code (GitHub) → chạy CI (GitHub Actions) → sinh report + screenshot**.
+Instead of testing a third-party site, this repo ships its own small web app
+(a mini shop) and drives it with Playwright, producing annotated evidence
+screenshots for each test case.
 
-Website dùng để test: **https://www.saucedemo.com** (trang demo công khai của Sauce Labs).
+## Stack
 
-## Công nghệ
-
-| Thành phần | Công cụ |
+| Part | Tool |
 |---|---|
-| Ngôn ngữ | JavaScript (Node.js) |
-| Automation framework | Playwright Test |
-| Quản lý test case / yêu cầu | Jira Cloud |
-| Quản lý source code | GitHub |
-| CI/CD | GitHub Actions |
-| Report | Playwright HTML report + screenshot |
+| App | Next.js (App Router) + TypeScript |
+| UI | Tailwind CSS + shadcn/ui components |
+| Backend | Next.js route handlers (in-memory store) |
+| E2E tests | Playwright Test |
+| Report | Playwright HTML report + evidence screenshots |
 
-## Cấu trúc thư mục
+## Layout
 
 ```
 seminar-automation/
-├── data/users.js            # Dữ liệu test (tài khoản, thông tin checkout)
-├── pages/                   # Page Object Model - mỗi trang 1 file
-│   ├── LoginPage.js
-│   ├── InventoryPage.js
-│   ├── CartPage.js
-│   └── CheckoutPage.js
-├── tests/                   # Các test case
-│   ├── login.spec.js        # ATS7, ATS8  - đăng nhập
-│   ├── products.spec.js     # ATS9        - danh sách sản phẩm
-│   ├── cart.spec.js         # ATS12       - thêm vào giỏ
-│   └── checkout.spec.js     # ATS15       - thanh toán (end-to-end)
-├── .github/workflows/playwright.yml   # CI chạy test tự động
-├── playwright.config.js     # Cấu hình: headless, screenshot, report
-├── docs/                    # Jira, slide, hướng dẫn quay video
-└── package.json
+├── apps/web/                # Next.js app (frontend + API routes)
+│   ├── app/
+│   │   ├── api/             # login, products, cart, checkout handlers
+│   │   ├── login/ products/ cart/ checkout/
+│   │   └── layout.tsx
+│   ├── components/ui/       # shadcn-style Button, Input, Card
+│   └── lib/store.ts         # in-memory products + cart
+├── tests/                   # Playwright specs + evidence helper
+│   ├── evidence.ts          # shoot(): red box + full-page screenshot
+│   ├── login.spec.ts        # ATS7, ATS8
+│   ├── products.spec.ts     # ATS9, ATS12
+│   └── checkout.spec.ts     # ATS15
+├── playwright.config.ts
+└── package.json             # npm workspaces
 ```
 
-## Cài đặt (chạy 1 lần)
+## Install
 
-Cần cài **Node.js 18 trở lên** trước (https://nodejs.org).
+Requires Node.js 18+.
 
 ```bash
 npm install
-npx playwright install --with-deps chromium
+npm run install:browsers     # chromium only
 ```
 
-## Chạy test
+## Run the app
 
 ```bash
-npm test                 # chạy toàn bộ test (headless)
-npm run test:headed      # chạy và xem trình duyệt thật (dùng khi quay video demo)
-npm run test:login       # chạy riêng nhóm login
-npm run test:checkout    # chạy riêng luồng checkout
+npm run dev                  # http://localhost:3000
 ```
 
-## Xem report
+Demo login: `demo` / `demo123`.
+
+## Run the tests
 
 ```bash
-npm run report
+npm test                     # builds + starts the app, runs Playwright
+npm run report               # open the HTML report
 ```
 
-Report HTML nằm ở thư mục `playwright-report/`, screenshot/video/trace nằm ở `test-results/`.
+Evidence images are written to `evidence/ATS7.png` ... `evidence/ATS15.png`.
 
-## Ánh xạ test case <-> Jira
+## Test case to Jira mapping
 
-Xem chi tiết ở [docs/jira-structure.md](docs/jira-structure.md).
-
-## Tài liệu seminar
-
-- **Báo cáo học thuật (bản thảo, bám bài báo #17)**: [docs/report.md](docs/report.md)
-- Dàn ý slide: [docs/slide-outline.md](docs/slide-outline.md)
-- **Lời thoại quay video (đọc theo từng cảnh)**: [docs/demo-script.md](docs/demo-script.md)
-- Hướng dẫn quay video seminar: [docs/recording-guide.md](docs/recording-guide.md)
-
-## Kết quả test
-
-6/6 test case pass (login, products, cart, checkout) — chạy `npm test` để tự kiểm chứng.
+See [docs/jira-structure.md](docs/jira-structure.md).

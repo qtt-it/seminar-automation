@@ -1,16 +1,18 @@
 {
   "name": "seminar-automation",
   "version": "1.0.0",
-  "description": "Automation Testing Seminar - Playwright + saucedemo.com",
+  "private": true,
+  "description": "Web automation testing seminar - mini shop app + Playwright e2e with annotated evidence",
+  "workspaces": ["apps/*"],
   "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "start": "npm run start -w apps/web",
     "test": "playwright test",
-    "test:headed": "playwright test --headed",
-    "test:login": "playwright test tests/login.spec.js",
-    "test:checkout": "playwright test tests/checkout.spec.js",
     "report": "playwright show-report",
-    "install:browsers": "playwright install --with-deps chromium"
+    "install:browsers": "playwright install chromium"
   },
-  "keywords": ["automation", "testing", "playwright", "seminar", "saucedemo"],
+  "keywords": ["automation", "testing", "playwright", "seminar"],
   "license": "MIT",
   "devDependencies": {
     "@playwright/test": "^1.49.1"
