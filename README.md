@@ -1,68 +1,92 @@
-# Seminar - Web based Automation Testing and Tools
+# Web automation testing seminar
 
-Demo project for the Software Testing seminar, based on Sharma & Angmo (2014),
-*Web based Automation Testing and Tools* (IJCSIT 5(1), 908-912).
+Seminar project for the Software Testing course (IT207DL01, Hoa Sen University), topic 17:
+M. Sharma & R. Angmo, *Web based Automation Testing and Tools*, IJCSIT 5(1), 2014, pp. 908-912.
 
-Instead of testing a third-party site, this repo ships its own small web app
-(a mini shop) and drives it with Playwright, producing annotated evidence
-screenshots for each test case.
+The paper surveys ten automation tools and concludes that Selenium is the best one, without measurements.
+This repo checks that claim in practice: it ships its own multi-page web app, a Cypress suite of 74 test
+cases that photographs what it verifies, and the same three scenarios written in Selenium, Cypress and
+Playwright so the tools can be measured against each other.
 
-## Stack
-
-| Part | Tool |
+| | |
 |---|---|
-| App | Next.js (App Router) + TypeScript |
-| UI | Tailwind CSS + shadcn/ui components |
-| Backend | Next.js route handlers (in-memory store) |
-| E2E tests | Playwright Test |
-| Report | Playwright HTML report + evidence screenshots |
+| Live evidence site | https://qtt-it.github.io/seminar-automation/ |
+| Last run | 74/74 passed in 57 s, 136 annotated screenshots |
+| Tool comparison | [docs/data/tool-comparison.md](docs/data/tool-comparison.md) |
 
-## Layout
+![Evidence sample: a red box around the element the test just verified](evidence/SHIP/SHIP-03/03-100-10-5.png)
+
+## What is in here
 
 ```
-seminar-automation/
-├── apps/web/                # Next.js app (frontend + API routes)
-│   ├── app/
-│   │   ├── api/             # login, products, cart, checkout handlers
-│   │   ├── login/ products/ cart/ checkout/
-│   │   └── layout.tsx
-│   ├── components/ui/       # shadcn-style Button, Input, Card
-│   └── lib/store.ts         # in-memory products + cart
-├── tests/                   # Playwright specs + evidence helper
-│   ├── evidence.ts          # shoot(): red box + full-page screenshot
-│   ├── login.spec.ts        # ATS7, ATS8
-│   ├── products.spec.ts     # ATS9, ATS12
-│   └── checkout.spec.ts     # ATS15
-├── playwright.config.ts
-└── package.json             # npm workspaces
+apps/web/            MiniShop, the system under test (Next.js 14 + TypeScript + Tailwind)
+  app/               14 screens: home, login, register, catalogue, product, cart, checkout,
+                     orders, order detail, account, admin overview/products/orders, 404
+  app/api/           17 route handlers (auth, products, cart, coupons, orders, admin, test reset)
+  lib/rules.ts       business rules and validation shared by UI and API
+cypress/
+  e2e/               9 spec files, 74 test cases (ids like AUTH-02, SHIP-03)
+  support/           shared commands and cy.evidence()
+evidence/            red-box screenshots and API exchanges, one folder per test case
+compare/             the same 3 scenarios in Selenium, Cypress and Playwright
+scripts/             evidence index, test catalogue, report and slide generators
+docs/                test plan, test cases, traceability matrix, Jira import, recording script
+.github/workflows/   CI: build, run Cypress, measure the three tools, publish evidence
 ```
 
-## Install
+## Run it
 
-Requires Node.js 18+.
+Needs Node.js 18+ and Google Chrome (for the tool comparison).
 
 ```bash
 npm install
-npm run install:browsers     # chromium only
+npm test                 # build the app, run the 74 cases headless, rebuild evidence and docs
 ```
 
-## Run the app
+Other commands:
 
 ```bash
-npm run dev                  # http://localhost:3000
+npm run dev              # the app on http://localhost:3100 with hot reload
+npm start                # the built app on http://localhost:3100
+npm run cy:open          # Cypress runner, step-by-step view (start the app first)
+npm run cy:run           # headless run against an app that is already up
+npm run evidence         # rebuild evidence/index.html, docs/test-cases.md, the matrix, the Jira CSV
+npm run compare:serve    # measure Selenium vs Cypress vs Playwright, 5 runs each
 ```
 
-Demo login: `demo` / `demo123`.
+Demo accounts: `demo / demo123` (customer), `admin / admin123` (admin), `locked / locked123` (locked).
+These are seed data for the demo app.
 
-## Run the tests
+## How evidence works
 
-```bash
-npm test                     # builds + starts the app, runs Playwright
-npm run report               # open the HTML report
+Every important assertion is followed by `.evidence("label")`:
+
+```ts
+cy.tid("login-error")
+  .should("have.text", "Invalid username or password")
+  .evidence("error message is shown");
 ```
 
-Evidence images are written to `evidence/ATS7.png` ... `evidence/ATS15.png`.
+The command draws a red box around that element, tags it with the case id and step number, stamps the
+test title and time along the bottom, and takes a screenshot. Files land in
+`evidence/<MODULE>/<CASE-ID>/<NN>-<label>.png`. API cases store the request and response as JSON instead.
+The app itself never uses red, so the box always stands out. Open `evidence/index.html` for the gallery.
 
-## Test case to Jira mapping
+## How the tests are designed
 
-See [docs/jira-structure.md](docs/jira-structure.md).
+- Each case starts from seed data: `beforeEach` calls `POST /api/test/reset`.
+- Set-up goes through the API; only the behaviour under test goes through the UI.
+- Elements are located by `data-testid`, never by text, CSS class or XPath.
+- Case ids tie everything together: Jira issue, test title, evidence folder, traceability matrix.
+- Techniques used: equivalence partitioning, boundary values, decision table, state transition,
+  use-case scenarios and error guessing. See [docs/test-plan.md](docs/test-plan.md).
+
+## Documents
+
+| Document | What it is |
+|---|---|
+| [docs/test-plan.md](docs/test-plan.md) | Scope, strategy, techniques, data, exit criteria |
+| [docs/test-cases.md](docs/test-cases.md) | All 74 cases with technique, checkpoints and result (generated) |
+| [docs/traceability-matrix.md](docs/traceability-matrix.md) | Story → case → spec → evidence → result (generated) |
+| [docs/jira-structure.md](docs/jira-structure.md) | Jira layout and how to import [docs/jira-import.csv](docs/jira-import.csv) |
+| [evidence/README.md](evidence/README.md) | Evidence index (generated) |

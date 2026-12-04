@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/api/admin/products",
+    "body": {
+      "name": "Hack",
+      "category": "Audio",
+      "price": 1,
+      "stock": 1
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "message": "You do not have permission to do this"
+    }
+  }
+}

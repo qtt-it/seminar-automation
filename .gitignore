@@ -1,13 +1,19 @@
 node_modules/
-dist/
-build/
 .next/
 next-env.d.ts
+dist/
+build/
 site/
-playwright-report/
+# test output that is regenerated on every run (evidence/ is kept on purpose)
+reports/
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
 test-results/
-blob-report/
-playwright/.cache/
-_run*.log
+playwright-report/
+_*.log
 .env
 .DS_Store
+nop-bai/
+scripts/author.local.json
+docs/bao-cao.html
