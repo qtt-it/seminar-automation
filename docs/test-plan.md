@@ -92,3 +92,55 @@ This is seed data of the demo app, not real accounts.
 | One test's data affects another | Reset the data before each test |
 | A UI change breaks the tests | Locate by `data-testid` |
 | Documents drift from the code | Catalogue, matrix and evidence gallery are generated from the run |
+
+## 10. How to run the suite
+
+| Command | What it does | When to use |
+|---|---|---|
+| `npm test` | Builds the app, starts it, runs all 74 cases headless, then rebuilds the evidence and documents | Full check before a commit |
+| `npm run cy:run` | Runs all 74 cases headless against an app that is already up | Quick re-run while developing |
+| `npx cypress run --headed --browser chrome` | Same 74 cases, but Chrome is visible and drives itself through every step | Demonstrations; see the caveat below |
+| `npm run cy:open` | Opens the Cypress runner: pick a spec, watch each command, step back through the DOM at any point | Debugging a single failing case |
+| `npm run compare:serve` | Measures Selenium, Cypress and Playwright on the same three scenarios | Reproducing the report's numbers |
+
+**Headed runs are slower and less stable.** A headless run of all 74 cases takes about 57 seconds. The same run with `--headed --browser chrome` takes roughly 70 seconds, and Chrome has been observed closing its tab mid-run ("We detected that the Chrome tab running Cypress tests closed unexpectedly"), which aborts the remaining specs. Prefer headless for any result that is reported; use headed only to show the browser working, and re-run if it aborts. A single spec is more reliable than the full suite:
+
+```bash
+npx cypress run --headed --browser chrome --spec "cypress/e2e/02-register.cy.ts"
+```
+
+## 11. Continuous integration
+
+`.github/workflows/e2e.yml` runs on every push to `main`, on every pull request against `main`, and on demand. It has three jobs.
+
+### Job 1 — Cypress suite (74 cases)
+
+Runs on `ubuntu-latest`, Node 22, with the npm cache enabled.
+
+1. `npm ci` — install from the lockfile
+2. `npm run typecheck` — type-check the specs before running them
+3. `npm run build` — build the app
+4. `npm run test:only` — start the app and run all 74 cases
+5. `npm run evidence && node scripts/build-site.mjs` — rebuild the evidence index and the published site
+
+Three artifacts are uploaded, and steps 5 onward run even when the tests fail, so a failing run still produces its evidence:
+
+| Artifact | Contents | Kept |
+|---|---|---|
+| `evidence` | The red-box screenshots and API exchanges | 30 days |
+| `cypress-report` | HTML report plus the per-spec videos | 30 days |
+| Pages artifact | The static evidence site | — |
+
+### Job 2 — Selenium vs Cypress vs Playwright
+
+Installs Playwright's Chromium, builds the app, then runs `npm run compare:serve`: the same three scenarios in each tool, five runs each. The measurement table is appended to `$GITHUB_STEP_SUMMARY`, so the numbers appear on the run's own page without downloading anything, and is also uploaded as the `tool-comparison` artifact.
+
+### Job 3 — Deploy evidence site
+
+Runs only on `main`, after job 1. Publishes the site to GitHub Pages: https://qtt-it.github.io/seminar-automation/
+
+### What CI gives the project
+
+- Every push re-runs the whole suite on a clean Linux machine, so a result that depends on one developer's machine shows up immediately.
+- The evidence is rebuilt from the run that just happened, so the published screenshots always match the code on `main`.
+- The tool comparison is re-measured on standard hardware rather than quoted from the report.
