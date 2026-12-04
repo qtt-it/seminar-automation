@@ -3,26 +3,26 @@
 // Titles, steps and results are read from the specs and the last run.
 
 export const MODULES = {
-  AUTH: { story: "US01", name: "Sign in and sign out", vi: "Đăng nhập, đăng xuất", jira: "SEM-2", spec: "01-auth.cy.ts" },
-  REG: { story: "US05", name: "Create an account", vi: "Đăng ký tài khoản", jira: "", spec: "02-register.cy.ts" },
-  CAT: { story: "US02", name: "Browse the catalogue", vi: "Xem, tìm, lọc sản phẩm", jira: "SEM-3", spec: "03-catalogue.cy.ts" },
-  CART: { story: "US03", name: "Shopping cart", vi: "Giỏ hàng, mã giảm giá", jira: "SEM-4", spec: "04-cart.cy.ts" },
-  SHIP: { story: "US06", name: "Shipping fee rules", vi: "Quy tắc phí vận chuyển", jira: "", spec: "04-cart.cy.ts" },
-  CHK: { story: "US04", name: "Checkout", vi: "Thanh toán", jira: "SEM-5", spec: "05-checkout.cy.ts" },
-  ORD: { story: "US07", name: "Order history and cancellation", vi: "Lịch sử, huỷ đơn hàng", jira: "", spec: "06-orders.cy.ts" },
-  ACC: { story: "US08", name: "Profile", vi: "Hồ sơ cá nhân", jira: "", spec: "06-orders.cy.ts" },
-  ADM: { story: "US09", name: "Back office", vi: "Trang quản trị", jira: "", spec: "07-admin.cy.ts" },
-  API: { story: "US10", name: "Service contract", vi: "Hợp đồng API", jira: "", spec: "08-api.cy.ts" },
-  NAV: { story: "US11", name: "Navigation and layout", vi: "Điều hướng, giao diện", jira: "", spec: "09-navigation.cy.ts" },
+  AUTH: { story: "US01", name: "Sign in and sign out", jira: "SEM-2", spec: "01-auth.cy.ts" },
+  REG: { story: "US05", name: "Create an account", jira: "", spec: "02-register.cy.ts" },
+  CAT: { story: "US02", name: "Browse the catalogue", jira: "SEM-3", spec: "03-catalogue.cy.ts" },
+  CART: { story: "US03", name: "Shopping cart", jira: "SEM-4", spec: "04-cart.cy.ts" },
+  SHIP: { story: "US06", name: "Shipping fee rules", jira: "", spec: "04-cart.cy.ts" },
+  CHK: { story: "US04", name: "Checkout", jira: "SEM-5", spec: "05-checkout.cy.ts" },
+  ORD: { story: "US07", name: "Order history and cancellation", jira: "", spec: "06-orders.cy.ts" },
+  ACC: { story: "US08", name: "Profile", jira: "", spec: "06-orders.cy.ts" },
+  ADM: { story: "US09", name: "Back office", jira: "", spec: "07-admin.cy.ts" },
+  API: { story: "US10", name: "Service contract", jira: "", spec: "08-api.cy.ts" },
+  NAV: { story: "US11", name: "Navigation and layout", jira: "", spec: "09-navigation.cy.ts" },
 };
 
 // Techniques as taught in the course (weeks 4-7).
-const EP = "Phân hoạch tương đương";
-const BVA = "Giá trị biên";
-const DT = "Bảng quyết định";
-const ST = "Chuyển trạng thái";
-const UC = "Kịch bản sử dụng";
-const EG = "Đoán lỗi";
+const EP = "Equivalence partitioning";
+const BVA = "Boundary value analysis";
+const DT = "Decision table";
+const ST = "State transition";
+const UC = "Use-case scenario";
+const EG = "Error guessing";
 
 // [technique, type (P positive / N negative), priority, legacy id from the first version of the suite, existing Jira key]
 export const CASES = {

@@ -17,8 +17,7 @@
     "evidence": "node scripts/build-evidence.mjs",
     "typecheck": "tsc -p cypress/tsconfig.json",
     "compare": "node scripts/compare-tools.mjs",
-    "compare:serve": "start-server-and-test start http://localhost:3100 compare",
-    "report": "sh scripts/build-report-pdf.sh"
+    "compare:serve": "start-server-and-test start http://localhost:3100 compare"
   },
   "keywords": [
     "automation",

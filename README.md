@@ -89,9 +89,4 @@ The app itself never uses red, so the box always stands out. Open `evidence/inde
 | [docs/test-cases.md](docs/test-cases.md) | All 74 cases with technique, checkpoints and result (generated) |
 | [docs/traceability-matrix.md](docs/traceability-matrix.md) | Story → case → spec → evidence → result (generated) |
 | [docs/jira-structure.md](docs/jira-structure.md) | Jira layout and how to import [docs/jira-import.csv](docs/jira-import.csv) |
-| [docs/kich-ban-quay-dung.md](docs/kich-ban-quay-dung.md) | Recording and editing script for the seminar video (Vietnamese) |
-| `scripts/build-report.mjs` | Generates the seminar report (ISO 5966 layout, Vietnamese) from the measured data |
 | [evidence/README.md](evidence/README.md) | Evidence index (generated) |
-
-The report PDF and the slide deck are built into `nop-bai/` with `npm run report` and
-`node scripts/build-slides.cjs`; that folder is not committed.

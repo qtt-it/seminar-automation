@@ -1,12 +1,12 @@
 "Issue Id","Parent Id","Parent","Issue Type","Summary","Description","Priority","Labels"
-"100","","SEM-2","Sub-task","AUTH-04 - A locked account cannot sign in","Technique: Chuyển trạng thái
+"100","","SEM-2","Sub-task","AUTH-04 - A locked account cannot sign in","Technique: State transition
 Type: Negative
 Automated: cypress/e2e/01-auth.cy.ts
 Checkpoints:
 1. locked account message
 Evidence: evidence/AUTH/AUTH-04/
 Last result: passed","High","automation regression"
-"101","","SEM-2","Sub-task","AUTH-05 - Empty username and password show required-field errors","Technique: Phân hoạch tương đương
+"101","","SEM-2","Sub-task","AUTH-05 - Empty username and password show required-field errors","Technique: Equivalence partitioning
 Type: Negative
 Automated: cypress/e2e/01-auth.cy.ts
 Checkpoints:
@@ -14,7 +14,7 @@ Checkpoints:
 2. password is required
 Evidence: evidence/AUTH/AUTH-05/
 Last result: passed","Medium","automation regression"
-"102","","SEM-2","Sub-task","AUTH-06 - A protected page sends a visitor to sign in, then back","Technique: Kịch bản sử dụng
+"102","","SEM-2","Sub-task","AUTH-06 - A protected page sends a visitor to sign in, then back","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/01-auth.cy.ts
 Checkpoints:
@@ -22,7 +22,7 @@ Checkpoints:
 2. returned to the page requested
 Evidence: evidence/AUTH/AUTH-06/
 Last result: passed","High","automation regression"
-"103","","SEM-2","Sub-task","AUTH-07 - Sign out ends the session","Technique: Chuyển trạng thái
+"103","","SEM-2","Sub-task","AUTH-07 - Sign out ends the session","Technique: State transition
 Type: Positive
 Automated: cypress/e2e/01-auth.cy.ts
 Checkpoints:
@@ -30,7 +30,7 @@ Checkpoints:
 2. orders page is protected again
 Evidence: evidence/AUTH/AUTH-07/
 Last result: passed","High","automation regression"
-"104","","SEM-2","Sub-task","AUTH-08 - The password can be shown and hidden","Technique: Kịch bản sử dụng
+"104","","SEM-2","Sub-task","AUTH-08 - The password can be shown and hidden","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/01-auth.cy.ts
 Checkpoints:
@@ -38,7 +38,7 @@ Checkpoints:
 2. password is readable after toggling
 Evidence: evidence/AUTH/AUTH-08/
 Last result: passed","Low","automation regression"
-"105","","SEM-2","Sub-task","AUTH-09 - Three failed attempts lock the account","Technique: Chuyển trạng thái
+"105","","SEM-2","Sub-task","AUTH-09 - Three failed attempts lock the account","Technique: State transition
 Type: Negative
 Automated: cypress/e2e/01-auth.cy.ts
 Checkpoints:
@@ -47,8 +47,8 @@ Checkpoints:
 3. correct password no longer works
 Evidence: evidence/AUTH/AUTH-09/
 Last result: passed","High","automation regression"
-"106","","SEM-1","Story","US05 - Create an account","Đăng ký tài khoản. Automated in cypress/e2e/02-register.cy.ts.","High","automation"
-"107","106","","Sub-task","REG-01 - Register with valid data, then sign in with the new account","Technique: Kịch bản sử dụng
+"106","","SEM-1","Story","US05 - Create an account","Create an account. Automated in cypress/e2e/02-register.cy.ts.","High","automation"
+"107","106","","Sub-task","REG-01 - Register with valid data, then sign in with the new account","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/02-register.cy.ts
 Checkpoints:
@@ -57,21 +57,21 @@ Checkpoints:
 3. new account can sign in
 Evidence: evidence/REG/REG-01/
 Last result: passed","High","automation regression"
-"108","106","","Sub-task","REG-02 - An email without a domain is rejected","Technique: Phân hoạch tương đương
+"108","106","","Sub-task","REG-02 - An email without a domain is rejected","Technique: Equivalence partitioning
 Type: Negative
 Automated: cypress/e2e/02-register.cy.ts
 Checkpoints:
 1. invalid email message
 Evidence: evidence/REG/REG-02/
 Last result: passed","Medium","automation regression"
-"109","106","","Sub-task","REG-03 - A 7-character password is rejected (just below the minimum)","Technique: Giá trị biên
+"109","106","","Sub-task","REG-03 - A 7-character password is rejected (just below the minimum)","Technique: Boundary value analysis
 Type: Negative
 Automated: cypress/e2e/02-register.cy.ts
 Checkpoints:
 1. 7 characters is too short
 Evidence: evidence/REG/REG-03/
 Last result: passed","High","automation regression"
-"110","106","","Sub-task","REG-04 - An 8-character password is accepted (exactly the minimum)","Technique: Giá trị biên
+"110","106","","Sub-task","REG-04 - An 8-character password is accepted (exactly the minimum)","Technique: Boundary value analysis
 Type: Positive
 Automated: cypress/e2e/02-register.cy.ts
 Checkpoints:
@@ -79,28 +79,28 @@ Checkpoints:
 2. 8 characters is accepted
 Evidence: evidence/REG/REG-04/
 Last result: passed","High","automation regression"
-"111","106","","Sub-task","REG-05 - A password with no digit is rejected","Technique: Phân hoạch tương đương
+"111","106","","Sub-task","REG-05 - A password with no digit is rejected","Technique: Equivalence partitioning
 Type: Negative
 Automated: cypress/e2e/02-register.cy.ts
 Checkpoints:
 1. letters only is rejected
 Evidence: evidence/REG/REG-05/
 Last result: passed","Medium","automation regression"
-"112","106","","Sub-task","REG-06 - Password and confirmation must match","Technique: Phân hoạch tương đương
+"112","106","","Sub-task","REG-06 - Password and confirmation must match","Technique: Equivalence partitioning
 Type: Negative
 Automated: cypress/e2e/02-register.cy.ts
 Checkpoints:
 1. mismatch message
 Evidence: evidence/REG/REG-06/
 Last result: passed","Medium","automation regression"
-"113","106","","Sub-task","REG-07 - A username that already exists is rejected","Technique: Đoán lỗi
+"113","106","","Sub-task","REG-07 - A username that already exists is rejected","Technique: Error guessing
 Type: Negative
 Automated: cypress/e2e/02-register.cy.ts
 Checkpoints:
 1. duplicate username message
 Evidence: evidence/REG/REG-07/
 Last result: passed","Medium","automation regression"
-"114","","SEM-3","Sub-task","CAT-02 - Searching by keyword returns only matching products","Technique: Phân hoạch tương đương
+"114","","SEM-3","Sub-task","CAT-02 - Searching by keyword returns only matching products","Technique: Equivalence partitioning
 Type: Positive
 Automated: cypress/e2e/03-catalogue.cy.ts
 Checkpoints:
@@ -108,7 +108,7 @@ Checkpoints:
 2. every result contains the keyword
 Evidence: evidence/CAT/CAT-02/
 Last result: passed","High","automation regression"
-"115","","SEM-3","Sub-task","CAT-03 - A search with no match shows an empty state that can be cleared","Technique: Phân hoạch tương đương
+"115","","SEM-3","Sub-task","CAT-03 - A search with no match shows an empty state that can be cleared","Technique: Equivalence partitioning
 Type: Negative
 Automated: cypress/e2e/03-catalogue.cy.ts
 Checkpoints:
@@ -116,7 +116,7 @@ Checkpoints:
 2. full list is back after clearing
 Evidence: evidence/CAT/CAT-03/
 Last result: passed","Medium","automation regression"
-"116","","SEM-3","Sub-task","CAT-04 - Filtering by category shows only that category","Technique: Phân hoạch tương đương
+"116","","SEM-3","Sub-task","CAT-04 - Filtering by category shows only that category","Technique: Equivalence partitioning
 Type: Positive
 Automated: cypress/e2e/03-catalogue.cy.ts
 Checkpoints:
@@ -124,7 +124,7 @@ Checkpoints:
 2. 3 audio products only
 Evidence: evidence/CAT/CAT-04/
 Last result: passed","Medium","automation regression"
-"117","","SEM-3","Sub-task","CAT-05 - Sorting by price, low to high","Technique: Kịch bản sử dụng
+"117","","SEM-3","Sub-task","CAT-05 - Sorting by price, low to high","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/03-catalogue.cy.ts
 Checkpoints:
@@ -132,14 +132,14 @@ Checkpoints:
 2. cheapest product first
 Evidence: evidence/CAT/CAT-05/
 Last result: passed","Medium","automation regression"
-"118","","SEM-3","Sub-task","CAT-06 - Sorting by price, high to low","Technique: Kịch bản sử dụng
+"118","","SEM-3","Sub-task","CAT-06 - Sorting by price, high to low","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/03-catalogue.cy.ts
 Checkpoints:
 1. most expensive product first
 Evidence: evidence/CAT/CAT-06/
 Last result: passed","Low","automation regression"
-"119","","SEM-3","Sub-task","CAT-07 - The product page shows name, price, description and related items","Technique: Kịch bản sử dụng
+"119","","SEM-3","Sub-task","CAT-07 - The product page shows name, price, description and related items","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/03-catalogue.cy.ts
 Checkpoints:
@@ -148,7 +148,7 @@ Checkpoints:
 3. two related keyboards
 Evidence: evidence/CAT/CAT-07/
 Last result: passed","High","automation regression"
-"120","","SEM-3","Sub-task","CAT-08 - An out-of-stock product cannot be added to the cart","Technique: Giá trị biên
+"120","","SEM-3","Sub-task","CAT-08 - An out-of-stock product cannot be added to the cart","Technique: Boundary value analysis
 Type: Negative
 Automated: cypress/e2e/03-catalogue.cy.ts
 Checkpoints:
@@ -157,7 +157,7 @@ Checkpoints:
 3. add button is disabled
 Evidence: evidence/CAT/CAT-08/
 Last result: passed","High","automation regression"
-"121","","SEM-3","Sub-task","CAT-09 - Quantity cannot go above what is left in stock","Technique: Giá trị biên
+"121","","SEM-3","Sub-task","CAT-09 - Quantity cannot go above what is left in stock","Technique: Boundary value analysis
 Type: Negative
 Automated: cypress/e2e/03-catalogue.cy.ts
 Checkpoints:
@@ -165,14 +165,14 @@ Checkpoints:
 2. plus is disabled at 3
 Evidence: evidence/CAT/CAT-09/
 Last result: passed","High","automation regression"
-"122","","SEM-3","Sub-task","CAT-10 - An unknown product id shows a not-found page","Technique: Đoán lỗi
+"122","","SEM-3","Sub-task","CAT-10 - An unknown product id shows a not-found page","Technique: Error guessing
 Type: Negative
 Automated: cypress/e2e/03-catalogue.cy.ts
 Checkpoints:
 1. product not found
 Evidence: evidence/CAT/CAT-10/
 Last result: passed","Low","automation regression"
-"123","","SEM-3","Sub-task","CAT-11 - A visitor who adds to cart is asked to sign in","Technique: Kịch bản sử dụng
+"123","","SEM-3","Sub-task","CAT-11 - A visitor who adds to cart is asked to sign in","Technique: Use-case scenario
 Type: Negative
 Automated: cypress/e2e/03-catalogue.cy.ts
 Checkpoints:
@@ -180,7 +180,7 @@ Checkpoints:
 2. redirected to sign in
 Evidence: evidence/CAT/CAT-11/
 Last result: passed","Medium","automation regression"
-"124","","SEM-4","Sub-task","CART-02 - Increasing quantity recalculates line total and order total","Technique: Kịch bản sử dụng
+"124","","SEM-4","Sub-task","CART-02 - Increasing quantity recalculates line total and order total","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/04-cart.cy.ts
 Checkpoints:
@@ -189,14 +189,14 @@ Checkpoints:
 3. total includes 5 00 shipping
 Evidence: evidence/CART/CART-02/
 Last result: passed","High","automation regression"
-"125","","SEM-4","Sub-task","CART-03 - Quantity cannot go below 1","Technique: Giá trị biên
+"125","","SEM-4","Sub-task","CART-03 - Quantity cannot go below 1","Technique: Boundary value analysis
 Type: Negative
 Automated: cypress/e2e/04-cart.cy.ts
 Checkpoints:
 1. minus is disabled at 1
 Evidence: evidence/CART/CART-03/
 Last result: passed","Medium","automation regression"
-"126","","SEM-4","Sub-task","CART-04 - Quantity cannot go above 10 per product","Technique: Giá trị biên
+"126","","SEM-4","Sub-task","CART-04 - Quantity cannot go above 10 per product","Technique: Boundary value analysis
 Type: Negative
 Automated: cypress/e2e/04-cart.cy.ts
 Checkpoints:
@@ -204,7 +204,7 @@ Checkpoints:
 2. an 11th unit is refused by the server
 Evidence: evidence/CART/CART-04/
 Last result: passed","High","automation regression"
-"127","","SEM-4","Sub-task","CART-05 - Removing the last item empties the cart","Technique: Kịch bản sử dụng
+"127","","SEM-4","Sub-task","CART-05 - Removing the last item empties the cart","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/04-cart.cy.ts
 Checkpoints:
@@ -212,7 +212,7 @@ Checkpoints:
 2. cart is empty
 Evidence: evidence/CART/CART-05/
 Last result: passed","Medium","automation regression"
-"128","","SEM-4","Sub-task","CART-06 - A valid coupon takes 10% off","Technique: Phân hoạch tương đương
+"128","","SEM-4","Sub-task","CART-06 - A valid coupon takes 10% off","Technique: Equivalence partitioning
 Type: Positive
 Automated: cypress/e2e/04-cart.cy.ts
 Checkpoints:
@@ -221,7 +221,7 @@ Checkpoints:
 3. 24 99 2 50 5 00
 Evidence: evidence/CART/CART-06/
 Last result: passed","High","automation regression"
-"129","","SEM-4","Sub-task","CART-07 - An unknown coupon code is rejected","Technique: Phân hoạch tương đương
+"129","","SEM-4","Sub-task","CART-07 - An unknown coupon code is rejected","Technique: Equivalence partitioning
 Type: Negative
 Automated: cypress/e2e/04-cart.cy.ts
 Checkpoints:
@@ -229,21 +229,21 @@ Checkpoints:
 2. total is unchanged
 Evidence: evidence/CART/CART-07/
 Last result: passed","Medium","automation regression"
-"130","","SEM-4","Sub-task","CART-08 - An expired coupon is rejected","Technique: Phân hoạch tương đương
+"130","","SEM-4","Sub-task","CART-08 - An expired coupon is rejected","Technique: Equivalence partitioning
 Type: Negative
 Automated: cypress/e2e/04-cart.cy.ts
 Checkpoints:
 1. expired coupon message
 Evidence: evidence/CART/CART-08/
 Last result: passed","Medium","automation regression"
-"131","","SEM-4","Sub-task","CART-09 - An empty cart shows guidance and a way back to the shop","Technique: Đoán lỗi
+"131","","SEM-4","Sub-task","CART-09 - An empty cart shows guidance and a way back to the shop","Technique: Error guessing
 Type: Positive
 Automated: cypress/e2e/04-cart.cy.ts
 Checkpoints:
 1. empty cart state
 Evidence: evidence/CART/CART-09/
 Last result: passed","Low","automation regression"
-"132","","SEM-4","Sub-task","CART-10 - The cart survives a page reload","Technique: Đoán lỗi
+"132","","SEM-4","Sub-task","CART-10 - The cart survives a page reload","Technique: Error guessing
 Type: Positive
 Automated: cypress/e2e/04-cart.cy.ts
 Checkpoints:
@@ -251,8 +251,8 @@ Checkpoints:
 2. item still in the cart
 Evidence: evidence/CART/CART-10/
 Last result: passed","Medium","automation regression"
-"133","","SEM-1","Story","US06 - Shipping fee rules","Quy tắc phí vận chuyển. Automated in cypress/e2e/04-cart.cy.ts.","High","automation"
-"134","133","","Sub-task","SHIP-01 - An order of $99.98 pays $5.00 shipping (just below the threshold)","Technique: Giá trị biên
+"133","","SEM-1","Story","US06 - Shipping fee rules","Shipping fee rules. Automated in cypress/e2e/04-cart.cy.ts.","High","automation"
+"134","133","","Sub-task","SHIP-01 - An order of $99.98 pays $5.00 shipping (just below the threshold)","Technique: Boundary value analysis
 Type: Positive
 Automated: cypress/e2e/04-cart.cy.ts
 Checkpoints:
@@ -260,7 +260,7 @@ Checkpoints:
 2. shipping is charged
 Evidence: evidence/SHIP/SHIP-01/
 Last result: passed","High","automation regression"
-"135","133","","Sub-task","SHIP-02 - An order of exactly $100.00 ships free (on the threshold)","Technique: Giá trị biên
+"135","133","","Sub-task","SHIP-02 - An order of exactly $100.00 ships free (on the threshold)","Technique: Boundary value analysis
 Type: Positive
 Automated: cypress/e2e/04-cart.cy.ts
 Checkpoints:
@@ -268,7 +268,7 @@ Checkpoints:
 2. shipping is free
 Evidence: evidence/SHIP/SHIP-02/
 Last result: passed","High","automation regression"
-"136","133","","Sub-task","SHIP-03 - A discount that drops the order below $100 brings shipping back","Technique: Bảng quyết định
+"136","133","","Sub-task","SHIP-03 - A discount that drops the order below $100 brings shipping back","Technique: Decision table
 Type: Positive
 Automated: cypress/e2e/04-cart.cy.ts
 Checkpoints:
@@ -277,7 +277,7 @@ Checkpoints:
 3. 100 10 5
 Evidence: evidence/SHIP/SHIP-03/
 Last result: passed","High","automation regression"
-"137","133","","Sub-task","SHIP-04 - The FREESHIP coupon removes shipping below the threshold","Technique: Bảng quyết định
+"137","133","","Sub-task","SHIP-04 - The FREESHIP coupon removes shipping below the threshold","Technique: Decision table
 Type: Positive
 Automated: cypress/e2e/04-cart.cy.ts
 Checkpoints:
@@ -285,7 +285,7 @@ Checkpoints:
 2. shipping waived
 Evidence: evidence/SHIP/SHIP-04/
 Last result: passed","Medium","automation regression"
-"138","","SEM-5","Sub-task","CHK-02 - Required shipping fields are validated","Technique: Phân hoạch tương đương
+"138","","SEM-5","Sub-task","CHK-02 - Required shipping fields are validated","Technique: Equivalence partitioning
 Type: Negative
 Automated: cypress/e2e/05-checkout.cy.ts
 Checkpoints:
@@ -293,21 +293,21 @@ Checkpoints:
 2. address required
 Evidence: evidence/CHK/CHK-02/
 Last result: passed","High","automation regression"
-"139","","SEM-5","Sub-task","CHK-03 - A 9-digit phone number is rejected","Technique: Giá trị biên
+"139","","SEM-5","Sub-task","CHK-03 - A 9-digit phone number is rejected","Technique: Boundary value analysis
 Type: Negative
 Automated: cypress/e2e/05-checkout.cy.ts
 Checkpoints:
 1. 9 digits is rejected
 Evidence: evidence/CHK/CHK-03/
 Last result: passed","Medium","automation regression"
-"140","","SEM-5","Sub-task","CHK-04 - An address shorter than 10 characters is rejected","Technique: Giá trị biên
+"140","","SEM-5","Sub-task","CHK-04 - An address shorter than 10 characters is rejected","Technique: Boundary value analysis
 Type: Negative
 Automated: cypress/e2e/05-checkout.cy.ts
 Checkpoints:
 1. 9 characters is rejected
 Evidence: evidence/CHK/CHK-04/
 Last result: passed","Medium","automation regression"
-"141","","SEM-5","Sub-task","CHK-05 - Paying by card is recorded on the order","Technique: Phân hoạch tương đương
+"141","","SEM-5","Sub-task","CHK-05 - Paying by card is recorded on the order","Technique: Equivalence partitioning
 Type: Positive
 Automated: cypress/e2e/05-checkout.cy.ts
 Checkpoints:
@@ -315,14 +315,14 @@ Checkpoints:
 2. order paid by card
 Evidence: evidence/CHK/CHK-05/
 Last result: passed","Medium","automation regression"
-"142","","SEM-5","Sub-task","CHK-06 - Checkout is blocked when the cart is empty","Technique: Đoán lỗi
+"142","","SEM-5","Sub-task","CHK-06 - Checkout is blocked when the cart is empty","Technique: Error guessing
 Type: Negative
 Automated: cypress/e2e/05-checkout.cy.ts
 Checkpoints:
 1. nothing to check out
 Evidence: evidence/CHK/CHK-06/
 Last result: passed","Medium","automation regression"
-"143","","SEM-5","Sub-task","CHK-07 - Buying the last units takes the product out of stock","Technique: Giá trị biên
+"143","","SEM-5","Sub-task","CHK-07 - Buying the last units takes the product out of stock","Technique: Boundary value analysis
 Type: Positive
 Automated: cypress/e2e/05-checkout.cy.ts
 Checkpoints:
@@ -330,8 +330,8 @@ Checkpoints:
 2. product is now out of stock
 Evidence: evidence/CHK/CHK-07/
 Last result: passed","High","automation regression"
-"144","","SEM-1","Story","US07 - Order history and cancellation","Lịch sử, huỷ đơn hàng. Automated in cypress/e2e/06-orders.cy.ts.","High","automation"
-"145","144","","Sub-task","ORD-01 - A placed order appears in the order history","Technique: Kịch bản sử dụng
+"144","","SEM-1","Story","US07 - Order history and cancellation","Order history and cancellation. Automated in cypress/e2e/06-orders.cy.ts.","High","automation"
+"145","144","","Sub-task","ORD-01 - A placed order appears in the order history","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/06-orders.cy.ts
 Checkpoints:
@@ -340,7 +340,7 @@ Checkpoints:
 3. order detail lists the product
 Evidence: evidence/ORD/ORD-01/
 Last result: passed","High","automation regression"
-"146","144","","Sub-task","ORD-02 - A pending order can be cancelled and stock is returned","Technique: Chuyển trạng thái
+"146","144","","Sub-task","ORD-02 - A pending order can be cancelled and stock is returned","Technique: State transition
 Type: Positive
 Automated: cypress/e2e/06-orders.cy.ts
 Checkpoints:
@@ -349,7 +349,7 @@ Checkpoints:
 3. 3 units are back in stock
 Evidence: evidence/ORD/ORD-02/
 Last result: passed","High","automation regression"
-"147","144","","Sub-task","ORD-03 - A confirmed order can no longer be cancelled by the customer","Technique: Chuyển trạng thái
+"147","144","","Sub-task","ORD-03 - A confirmed order can no longer be cancelled by the customer","Technique: State transition
 Type: Negative
 Automated: cypress/e2e/06-orders.cy.ts
 Checkpoints:
@@ -357,22 +357,22 @@ Checkpoints:
 2. cancel is not offered
 Evidence: evidence/ORD/ORD-03/
 Last result: passed","High","automation regression"
-"148","144","","Sub-task","ORD-04 - A customer cannot open another customer's order","Technique: Đoán lỗi
+"148","144","","Sub-task","ORD-04 - A customer cannot open another customer's order","Technique: Error guessing
 Type: Negative
 Automated: cypress/e2e/06-orders.cy.ts
 Checkpoints:
 1. access to the order is refused
 Evidence: evidence/ORD/ORD-04/
 Last result: passed","High","automation regression"
-"149","144","","Sub-task","ORD-05 - A customer with no orders sees an empty state","Technique: Đoán lỗi
+"149","144","","Sub-task","ORD-05 - A customer with no orders sees an empty state","Technique: Error guessing
 Type: Positive
 Automated: cypress/e2e/06-orders.cy.ts
 Checkpoints:
 1. empty order history
 Evidence: evidence/ORD/ORD-05/
 Last result: passed","Low","automation regression"
-"150","","SEM-1","Story","US08 - Profile","Hồ sơ cá nhân. Automated in cypress/e2e/06-orders.cy.ts.","High","automation"
-"151","150","","Sub-task","ACC-01 - Updating the profile changes the name shown in the header","Technique: Kịch bản sử dụng
+"150","","SEM-1","Story","US08 - Profile","Profile. Automated in cypress/e2e/06-orders.cy.ts.","High","automation"
+"151","150","","Sub-task","ACC-01 - Updating the profile changes the name shown in the header","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/06-orders.cy.ts
 Checkpoints:
@@ -381,29 +381,29 @@ Checkpoints:
 3. header shows the new name
 Evidence: evidence/ACC/ACC-01/
 Last result: passed","Medium","automation regression"
-"152","150","","Sub-task","ACC-02 - An invalid email is rejected","Technique: Phân hoạch tương đương
+"152","150","","Sub-task","ACC-02 - An invalid email is rejected","Technique: Equivalence partitioning
 Type: Negative
 Automated: cypress/e2e/06-orders.cy.ts
 Checkpoints:
 1. invalid email message
 Evidence: evidence/ACC/ACC-02/
 Last result: passed","Low","automation regression"
-"153","150","","Sub-task","ACC-03 - A phone number that does not start with 0 is rejected","Technique: Phân hoạch tương đương
+"153","150","","Sub-task","ACC-03 - A phone number that does not start with 0 is rejected","Technique: Equivalence partitioning
 Type: Negative
 Automated: cypress/e2e/06-orders.cy.ts
 Checkpoints:
 1. invalid phone message
 Evidence: evidence/ACC/ACC-03/
 Last result: passed","Low","automation regression"
-"154","","SEM-1","Story","US09 - Back office","Trang quản trị. Automated in cypress/e2e/07-admin.cy.ts.","High","automation"
-"155","154","","Sub-task","ADM-01 - A customer is refused access to the admin area","Technique: Phân hoạch tương đương
+"154","","SEM-1","Story","US09 - Back office","Back office. Automated in cypress/e2e/07-admin.cy.ts.","High","automation"
+"155","154","","Sub-task","ADM-01 - A customer is refused access to the admin area","Technique: Equivalence partitioning
 Type: Negative
 Automated: cypress/e2e/07-admin.cy.ts
 Checkpoints:
 1. 403 for a customer
 Evidence: evidence/ADM/ADM-01/
 Last result: passed","High","automation regression"
-"156","154","","Sub-task","ADM-02 - The overview reflects orders placed in the shop","Technique: Kịch bản sử dụng
+"156","154","","Sub-task","ADM-02 - The overview reflects orders placed in the shop","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/07-admin.cy.ts
 Checkpoints:
@@ -411,7 +411,7 @@ Checkpoints:
 2. revenue equals the order total
 Evidence: evidence/ADM/ADM-02/
 Last result: passed","Medium","automation regression"
-"157","154","","Sub-task","ADM-03 - A new product appears in the shop","Technique: Kịch bản sử dụng
+"157","154","","Sub-task","ADM-03 - A new product appears in the shop","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/07-admin.cy.ts
 Checkpoints:
@@ -420,7 +420,7 @@ Checkpoints:
 3. product is on sale in the shop
 Evidence: evidence/ADM/ADM-03/
 Last result: passed","High","automation regression"
-"158","154","","Sub-task","ADM-04 - The product form rejects invalid values","Technique: Giá trị biên
+"158","154","","Sub-task","ADM-04 - The product form rejects invalid values","Technique: Boundary value analysis
 Type: Negative
 Automated: cypress/e2e/07-admin.cy.ts
 Checkpoints:
@@ -429,7 +429,7 @@ Checkpoints:
 3. negative stock is rejected
 Evidence: evidence/ADM/ADM-04/
 Last result: passed","High","automation regression"
-"159","154","","Sub-task","ADM-05 - Editing a price changes it in the shop","Technique: Kịch bản sử dụng
+"159","154","","Sub-task","ADM-05 - Editing a price changes it in the shop","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/07-admin.cy.ts
 Checkpoints:
@@ -438,7 +438,7 @@ Checkpoints:
 3. shop shows 19 99
 Evidence: evidence/ADM/ADM-05/
 Last result: passed","Medium","automation regression"
-"160","154","","Sub-task","ADM-06 - Deleting a product removes it from the shop","Technique: Kịch bản sử dụng
+"160","154","","Sub-task","ADM-06 - Deleting a product removes it from the shop","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/07-admin.cy.ts
 Checkpoints:
@@ -447,7 +447,7 @@ Checkpoints:
 3. shop lists 11 products
 Evidence: evidence/ADM/ADM-06/
 Last result: passed","Medium","automation regression"
-"161","154","","Sub-task","ADM-07 - An order moves PENDING to CONFIRMED to SHIPPED to DELIVERED","Technique: Chuyển trạng thái
+"161","154","","Sub-task","ADM-07 - An order moves PENDING to CONFIRMED to SHIPPED to DELIVERED","Technique: State transition
 Type: Positive
 Automated: cypress/e2e/07-admin.cy.ts
 Checkpoints:
@@ -457,14 +457,14 @@ Checkpoints:
 4. delivered is final
 Evidence: evidence/ADM/ADM-07/
 Last result: passed","High","automation regression"
-"162","154","","Sub-task","ADM-08 - Skipping a state is refused by the server","Technique: Chuyển trạng thái
+"162","154","","Sub-task","ADM-08 - Skipping a state is refused by the server","Technique: State transition
 Type: Negative
 Automated: cypress/e2e/07-admin.cy.ts
 Checkpoints:
 1. order is still pending
 Evidence: evidence/ADM/ADM-08/
 Last result: passed","High","automation regression"
-"163","154","","Sub-task","ADM-09 - Cancelling an order from the back office returns the stock","Technique: Chuyển trạng thái
+"163","154","","Sub-task","ADM-09 - Cancelling an order from the back office returns the stock","Technique: State transition
 Type: Positive
 Automated: cypress/e2e/07-admin.cy.ts
 Checkpoints:
@@ -473,58 +473,58 @@ Checkpoints:
 3. stock is back to 3
 Evidence: evidence/ADM/ADM-09/
 Last result: passed","Medium","automation regression"
-"164","","SEM-1","Story","US10 - Service contract","Hợp đồng API. Automated in cypress/e2e/08-api.cy.ts.","High","automation"
-"165","164","","Sub-task","API-01 - POST /api/auth/login returns 200, the user and a session cookie","Technique: Phân hoạch tương đương
+"164","","SEM-1","Story","US10 - Service contract","Service contract. Automated in cypress/e2e/08-api.cy.ts.","High","automation"
+"165","164","","Sub-task","API-01 - POST /api/auth/login returns 200, the user and a session cookie","Technique: Equivalence partitioning
 Type: Positive
 Automated: cypress/e2e/08-api.cy.ts
 Checkpoints:
 - see JSON evidence
 Evidence: evidence/API/API-01/
 Last result: passed","High","automation regression"
-"166","164","","Sub-task","API-02 - POST /api/auth/login returns 401 for a wrong password","Technique: Phân hoạch tương đương
+"166","164","","Sub-task","API-02 - POST /api/auth/login returns 401 for a wrong password","Technique: Equivalence partitioning
 Type: Negative
 Automated: cypress/e2e/08-api.cy.ts
 Checkpoints:
 - see JSON evidence
 Evidence: evidence/API/API-02/
 Last result: passed","High","automation regression"
-"167","164","","Sub-task","API-03 - GET /api/products returns 12 products with the agreed fields","Technique: Kịch bản sử dụng
+"167","164","","Sub-task","API-03 - GET /api/products returns 12 products with the agreed fields","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/08-api.cy.ts
 Checkpoints:
 - see JSON evidence
 Evidence: evidence/API/API-03/
 Last result: passed","Medium","automation regression"
-"168","164","","Sub-task","API-04 - GET /api/cart returns 401 without a session","Technique: Phân hoạch tương đương
+"168","164","","Sub-task","API-04 - GET /api/cart returns 401 without a session","Technique: Equivalence partitioning
 Type: Negative
 Automated: cypress/e2e/08-api.cy.ts
 Checkpoints:
 - see JSON evidence
 Evidence: evidence/API/API-04/
 Last result: passed","High","automation regression"
-"169","164","","Sub-task","API-05 - POST /api/orders returns 400 when the cart is empty","Technique: Đoán lỗi
+"169","164","","Sub-task","API-05 - POST /api/orders returns 400 when the cart is empty","Technique: Error guessing
 Type: Negative
 Automated: cypress/e2e/08-api.cy.ts
 Checkpoints:
 - see JSON evidence
 Evidence: evidence/API/API-05/
 Last result: passed","Medium","automation regression"
-"170","164","","Sub-task","API-06 - Admin endpoints return 403 to a customer","Technique: Phân hoạch tương đương
+"170","164","","Sub-task","API-06 - Admin endpoints return 403 to a customer","Technique: Equivalence partitioning
 Type: Negative
 Automated: cypress/e2e/08-api.cy.ts
 Checkpoints:
 - see JSON evidence
 Evidence: evidence/API/API-06/
 Last result: passed","High","automation regression"
-"171","","SEM-1","Story","US11 - Navigation and layout","Điều hướng, giao diện. Automated in cypress/e2e/09-navigation.cy.ts.","High","automation"
-"172","171","","Sub-task","NAV-01 - An unknown address shows the 404 page","Technique: Đoán lỗi
+"171","","SEM-1","Story","US11 - Navigation and layout","Navigation and layout. Automated in cypress/e2e/09-navigation.cy.ts.","High","automation"
+"172","171","","Sub-task","NAV-01 - An unknown address shows the 404 page","Technique: Error guessing
 Type: Negative
 Automated: cypress/e2e/09-navigation.cy.ts
 Checkpoints:
 1. 404 page
 Evidence: evidence/NAV/NAV-01/
 Last result: passed","Low","automation regression"
-"173","171","","Sub-task","NAV-02 - On a phone the navigation collapses into a menu","Technique: Kịch bản sử dụng
+"173","171","","Sub-task","NAV-02 - On a phone the navigation collapses into a menu","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/09-navigation.cy.ts
 Checkpoints:
@@ -532,7 +532,7 @@ Checkpoints:
 2. menu is open
 Evidence: evidence/NAV/NAV-02/
 Last result: passed","Medium","automation regression"
-"174","171","","Sub-task","NAV-03 - A category on the home page opens the filtered catalogue","Technique: Kịch bản sử dụng
+"174","171","","Sub-task","NAV-03 - A category on the home page opens the filtered catalogue","Technique: Use-case scenario
 Type: Positive
 Automated: cypress/e2e/09-navigation.cy.ts
 Checkpoints:

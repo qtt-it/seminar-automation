@@ -1,94 +1,94 @@
-# Kế hoạch kiểm thử · MiniShop
+# Test plan · MiniShop
 
-## 1. Mục tiêu
+## 1. Objective
 
-Xác nhận các chức năng của MiniShop chạy đúng yêu cầu nghiệp vụ, và giữ một bộ kiểm thử hồi quy tự động chạy được sau mỗi lần thay đổi mã.
+Confirm that MiniShop behaves as its business rules require, and keep an automated regression suite that can run after every code change.
 
-## 2. Phạm vi
+## 2. Scope
 
-| Trong phạm vi | Ngoài phạm vi |
+| In scope | Out of scope |
 |---|---|
-| Đăng nhập, đăng xuất, khoá tài khoản | Kiểm thử hiệu năng, tải |
-| Đăng ký tài khoản | Kiểm thử bảo mật chuyên sâu |
-| Danh mục: tìm kiếm, lọc, sắp xếp, chi tiết | Firefox, Safari |
-| Giỏ hàng, mã giảm giá, phí vận chuyển | Cổng thanh toán thật |
-| Thanh toán, lịch sử và huỷ đơn | Gửi email, SMS |
-| Hồ sơ cá nhân | |
-| Quản trị: sản phẩm, đơn hàng, thống kê | |
-| Hợp đồng API và phân quyền | |
-| Điều hướng, trang 404, giao diện 390px | |
+| Sign in, sign out, account lockout | Performance and load testing |
+| Account registration | In-depth security testing |
+| Catalogue: search, filter, sort, product page | Firefox, Safari |
+| Cart, coupons, shipping fee | A real payment gateway |
+| Checkout, order history, cancellation | Email and SMS delivery |
+| Profile | |
+| Back office: products, orders, overview | |
+| API contract and authorisation | |
+| Navigation, 404 page, 390px layout | |
 
-## 3. Chiến lược
+## 3. Strategy
 
-| Tầng | Công cụ | Số test case | Mục đích |
+| Layer | Tool | Test cases | Purpose |
 |---|---|---|---|
-| Giao diện, đầu cuối | Cypress | 68 | Hành vi người dùng thấy được |
-| API | Cypress `cy.request` | 6 | Mã trạng thái, dữ liệu trả về, phân quyền |
-| So sánh công cụ | Selenium, Cypress, Playwright | 3 kịch bản × 3 | Số đo cho báo cáo, không thuộc bộ hồi quy |
+| UI, end to end | Cypress | 68 | Behaviour the user can see |
+| API | Cypress `cy.request` | 6 | Status codes, payloads, authorisation |
+| Tool comparison | Selenium, Cypress, Playwright | 3 scenarios × 3 | Measurements for the report; not part of the regression suite |
 
-Nguyên tắc viết test:
+Rules for writing tests:
 
-1. **Mỗi test case độc lập.** `beforeEach` gọi `POST /api/test/reset` để đưa dữ liệu về gốc.
-2. **Chuẩn bị qua API, kiểm thử qua giao diện.** Đăng nhập, thêm hàng, đặt đơn ở bước chuẩn bị dùng `cy.request`; chỉ hành vi của chính test case mới thao tác trên trang.
-3. **Định vị bằng `data-testid`.** Không dùng chữ hiển thị, class CSS hay XPath.
-4. **Mỗi phép kiểm chứng quan trọng có evidence.** Gọi `.evidence("nhãn")` ngay sau `should(...)`.
-5. **Tên test bắt đầu bằng mã test case**, ví dụ `AUTH-02 ...`, để nối với Jira và thư mục evidence.
+1. **Every case is independent.** `beforeEach` calls `POST /api/test/reset` to restore the seed data.
+2. **Set up through the API, test through the UI.** Signing in, filling the cart and placing an order during set-up use `cy.request`; only the behaviour the case is about goes through the page.
+3. **Locate by `data-testid`.** Never by visible text, CSS class or XPath.
+4. **Every important assertion has evidence.** Call `.evidence("label")` right after `should(...)`.
+5. **A test title starts with its case id**, for example `AUTH-02 ...`, which links it to Jira and to its evidence folder.
 
-## 4. Kỹ thuật thiết kế test case
+## 4. Test design techniques
 
-| Kỹ thuật | Áp dụng ở đâu | Ví dụ |
+| Technique | Where it is used | Example |
 |---|---|---|
-| Phân hoạch tương đương | Đăng nhập, biểu mẫu, mã giảm giá | Mã hợp lệ / không tồn tại / hết hạn: CART-06, 07, 08 |
-| Giá trị biên | Mật khẩu, số lượng, phí ship, số điện thoại | Mật khẩu 7 và 8 ký tự: REG-03, REG-04. Đơn 99,98 và 100,00: SHIP-01, SHIP-02 |
-| Bảng quyết định | Phí vận chuyển theo giá trị đơn và loại mã | SHIP-01 đến SHIP-04 |
-| Chuyển trạng thái | Vòng đời đơn hàng, khoá tài khoản | ADM-07 (đường hợp lệ), ADM-08 (nhảy trạng thái), AUTH-09 (3 lần sai) |
-| Kịch bản sử dụng | Luồng nghiệp vụ đầu cuối | CHK-01 mua hàng từ danh mục tới xác nhận |
-| Đoán lỗi | Trường hợp dễ bị bỏ sót | ORD-04 xem đơn của người khác, CAT-10 mã sản phẩm không tồn tại |
+| Equivalence partitioning | Sign in, forms, coupons | Valid / unknown / expired coupon: CART-06, 07, 08 |
+| Boundary value analysis | Password, quantity, shipping fee, phone | 7- and 8-character password: REG-03, REG-04. Orders of 99.98 and 100.00: SHIP-01, SHIP-02 |
+| Decision table | Shipping fee by order value and coupon type | SHIP-01 to SHIP-04 |
+| State transition | Order life cycle, account lockout | ADM-07 (valid path), ADM-08 (skipped state), AUTH-09 (3 failed attempts) |
+| Use-case scenario | End-to-end business flows | CHK-01, from catalogue to order confirmation |
+| Error guessing | Cases that are easy to overlook | ORD-04 opening someone else's order, CAT-10 unknown product id |
 
-Danh mục đầy đủ: [test-cases.md](test-cases.md). Truy vết: [traceability-matrix.md](traceability-matrix.md).
+Full catalogue: [test-cases.md](test-cases.md). Traceability: [traceability-matrix.md](traceability-matrix.md).
 
-## 5. Dữ liệu kiểm thử
+## 5. Test data
 
-| Loại | Giá trị |
+| Kind | Value |
 |---|---|
-| Tài khoản khách | `demo` / `demo123` |
-| Tài khoản quản trị | `admin` / `admin123` |
-| Tài khoản bị khoá | `locked` / `locked123` |
-| Sản phẩm | 12 sản phẩm, 4 danh mục; `Numeric Keypad` hết hàng; `Studio USB Microphone` còn 3 |
-| Mã giảm giá | `SEMINAR10` (10%), `FREESHIP`, `SUMMER24` (hết hạn) |
+| Customer account | `demo` / `demo123` |
+| Admin account | `admin` / `admin123` |
+| Locked account | `locked` / `locked123` |
+| Products | 12 products in 4 categories; `Numeric Keypad` is out of stock; `Studio USB Microphone` has 3 left |
+| Coupons | `SEMINAR10` (10%), `FREESHIP`, `SUMMER24` (expired) |
 
-Đây là dữ liệu mẫu của ứng dụng demo, không phải tài khoản thật.
+This is seed data of the demo app, not real accounts.
 
-## 6. Môi trường
+## 6. Environment
 
-| Thành phần | Phiên bản |
+| Component | Version |
 |---|---|
-| Ứng dụng | Next.js 14, bản build production, cổng 3100 |
-| Node.js | 22 trên CI, 18 trở lên trên máy |
-| Cypress | 16.5.0, trình duyệt Electron (mặc định) hoặc Chrome |
+| App | Next.js 14, production build, port 3100 |
+| Node.js | 22 on CI, 18 or later locally |
+| Cypress | 16.5.0, Electron (default) or Chrome |
 | CI | GitHub Actions, `ubuntu-latest` |
 
-## 7. Tiêu chí
+## 7. Criteria
 
-- **Bắt đầu chạy:** ứng dụng build thành công và trả lời ở `http://localhost:3100`.
-- **Đạt:** 100% test case đạt; test case nào phải chạy lại mới đạt thì được xem xét như lỗi tiềm ẩn.
-- **Kết thúc:** có báo cáo HTML, video, thư mục evidence và ma trận truy vết của lần chạy.
+- **Entry:** the app builds and answers on `http://localhost:3100`.
+- **Pass:** 100% of the cases pass; a case that only passes on a retry is treated as a latent defect.
+- **Exit:** the run has an HTML report, videos, the evidence folder and the traceability matrix.
 
-## 8. Sản phẩm bàn giao
+## 8. Deliverables
 
-| Sản phẩm | Vị trí |
+| Deliverable | Location |
 |---|---|
-| Mã test | `cypress/e2e/*.cy.ts` |
-| Evidence | `evidence/` (ảnh khung đỏ, JSON), `evidence/index.html` |
-| Báo cáo chạy | `reports/cypress/index.html`, `reports/videos/` (sinh khi chạy, không đưa vào git) |
-| Danh mục test case, ma trận truy vết | `docs/test-cases.md`, `docs/traceability-matrix.md` |
-| Số đo so sánh công cụ | `docs/data/tool-comparison.md` |
+| Test code | `cypress/e2e/*.cy.ts` |
+| Evidence | `evidence/` (red-box screenshots, JSON), `evidence/index.html` |
+| Run report | `reports/cypress/index.html`, `reports/videos/` (generated on each run, not committed) |
+| Test catalogue, traceability matrix | `docs/test-cases.md`, `docs/traceability-matrix.md` |
+| Tool comparison measurements | `docs/data/tool-comparison.md` |
 
-## 9. Rủi ro
+## 9. Risks
 
-| Rủi ro | Cách giảm |
+| Risk | Mitigation |
 |---|---|
-| Test chập chờn do thời gian chờ | Dùng cơ chế tự thử lại của Cypress, không dùng `cy.wait` cố định trong test |
-| Dữ liệu của test này ảnh hưởng test khác | Đặt lại dữ liệu trước mỗi test |
-| Giao diện đổi làm gãy test | Định vị bằng `data-testid` |
-| Tài liệu lệch khỏi mã | Danh mục, ma trận và thư viện evidence sinh tự động từ lần chạy |
+| Flaky tests caused by timing | Rely on Cypress retry-ability; no fixed `cy.wait` inside the specs |
+| One test's data affects another | Reset the data before each test |
+| A UI change breaks the tests | Locate by `data-testid` |
+| Documents drift from the code | Catalogue, matrix and evidence gallery are generated from the run |

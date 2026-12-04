@@ -10,8 +10,8 @@ if (hasReport) cpSync("reports/cypress", "site/report", { recursive: true });
 if (existsSync("reports/tool-comparison.md")) cpSync("reports/tool-comparison.md", "site/tool-comparison.md");
 
 const links = [
-  hasReport ? '<a href="report/index.html">Báo cáo Cypress đầy đủ</a>' : "",
-  '<a href="https://github.com/qtt-it/seminar-automation">Mã nguồn trên GitHub</a>',
+  hasReport ? '<a href="report/index.html">Full Cypress report</a>' : "",
+  '<a href="https://github.com/qtt-it/seminar-automation">Source on GitHub</a>',
 ].filter(Boolean).join(" · ");
 const html = readFileSync("site/index.html", "utf8").replace("<!--links-->", `<p style="margin:0 0 18px;font-weight:600">${links}</p>`);
 writeFileSync("site/index.html", html);
