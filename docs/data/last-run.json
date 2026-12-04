@@ -1,0 +1,600 @@
+{
+  "finishedAt": "2026-12-04T12:32:33.681Z",
+  "browser": "electron 150.0.7871.250",
+  "cypress": "16.5.0",
+  "totalDuration": 57414,
+  "tests": [
+    {
+      "spec": "01-auth.cy.ts",
+      "title": "AUTH-01 Sign in with a valid customer account",
+      "suite": "AUTH - Sign in and sign out",
+      "state": "passed",
+      "duration": 1426,
+      "attempts": 1
+    },
+    {
+      "spec": "01-auth.cy.ts",
+      "title": "AUTH-02 Sign in is rejected when the password is wrong",
+      "suite": "AUTH - Sign in and sign out",
+      "state": "passed",
+      "duration": 640,
+      "attempts": 1
+    },
+    {
+      "spec": "01-auth.cy.ts",
+      "title": "AUTH-03 Sign in is rejected for an unknown username",
+      "suite": "AUTH - Sign in and sign out",
+      "state": "passed",
+      "duration": 619,
+      "attempts": 1
+    },
+    {
+      "spec": "01-auth.cy.ts",
+      "title": "AUTH-04 A locked account cannot sign in",
+      "suite": "AUTH - Sign in and sign out",
+      "state": "passed",
+      "duration": 616,
+      "attempts": 1
+    },
+    {
+      "spec": "01-auth.cy.ts",
+      "title": "AUTH-05 Empty username and password show required-field errors",
+      "suite": "AUTH - Sign in and sign out",
+      "state": "passed",
+      "duration": 585,
+      "attempts": 1
+    },
+    {
+      "spec": "01-auth.cy.ts",
+      "title": "AUTH-06 A protected page sends a visitor to sign in, then back",
+      "suite": "AUTH - Sign in and sign out",
+      "state": "passed",
+      "duration": 920,
+      "attempts": 1
+    },
+    {
+      "spec": "01-auth.cy.ts",
+      "title": "AUTH-07 Sign out ends the session",
+      "suite": "AUTH - Sign in and sign out",
+      "state": "passed",
+      "duration": 686,
+      "attempts": 1
+    },
+    {
+      "spec": "01-auth.cy.ts",
+      "title": "AUTH-08 The password can be shown and hidden",
+      "suite": "AUTH - Sign in and sign out",
+      "state": "passed",
+      "duration": 787,
+      "attempts": 1
+    },
+    {
+      "spec": "01-auth.cy.ts",
+      "title": "AUTH-09 Three failed attempts lock the account",
+      "suite": "AUTH - Sign in and sign out",
+      "state": "passed",
+      "duration": 1836,
+      "attempts": 1
+    },
+    {
+      "spec": "02-register.cy.ts",
+      "title": "REG-01 Register with valid data, then sign in with the new account",
+      "suite": "REG - Create an account",
+      "state": "passed",
+      "duration": 1942,
+      "attempts": 1
+    },
+    {
+      "spec": "02-register.cy.ts",
+      "title": "REG-02 An email without a domain is rejected",
+      "suite": "REG - Create an account",
+      "state": "passed",
+      "duration": 977,
+      "attempts": 1
+    },
+    {
+      "spec": "02-register.cy.ts",
+      "title": "REG-03 A 7-character password is rejected (just below the minimum)",
+      "suite": "REG - Create an account",
+      "state": "passed",
+      "duration": 965,
+      "attempts": 1
+    },
+    {
+      "spec": "02-register.cy.ts",
+      "title": "REG-04 An 8-character password is accepted (exactly the minimum)",
+      "suite": "REG - Create an account",
+      "state": "passed",
+      "duration": 1204,
+      "attempts": 1
+    },
+    {
+      "spec": "02-register.cy.ts",
+      "title": "REG-05 A password with no digit is rejected",
+      "suite": "REG - Create an account",
+      "state": "passed",
+      "duration": 966,
+      "attempts": 1
+    },
+    {
+      "spec": "02-register.cy.ts",
+      "title": "REG-06 Password and confirmation must match",
+      "suite": "REG - Create an account",
+      "state": "passed",
+      "duration": 974,
+      "attempts": 1
+    },
+    {
+      "spec": "02-register.cy.ts",
+      "title": "REG-07 A username that already exists is rejected",
+      "suite": "REG - Create an account",
+      "state": "passed",
+      "duration": 978,
+      "attempts": 1
+    },
+    {
+      "spec": "03-catalogue.cy.ts",
+      "title": "CAT-01 The catalogue lists all 12 products",
+      "suite": "CAT - Browse the catalogue",
+      "state": "passed",
+      "duration": 602,
+      "attempts": 1
+    },
+    {
+      "spec": "03-catalogue.cy.ts",
+      "title": "CAT-02 Searching by keyword returns only matching products",
+      "suite": "CAT - Browse the catalogue",
+      "state": "passed",
+      "duration": 733,
+      "attempts": 1
+    },
+    {
+      "spec": "03-catalogue.cy.ts",
+      "title": "CAT-03 A search with no match shows an empty state that can be cleared",
+      "suite": "CAT - Browse the catalogue",
+      "state": "passed",
+      "duration": 709,
+      "attempts": 1
+    },
+    {
+      "spec": "03-catalogue.cy.ts",
+      "title": "CAT-04 Filtering by category shows only that category",
+      "suite": "CAT - Browse the catalogue",
+      "state": "passed",
+      "duration": 574,
+      "attempts": 1
+    },
+    {
+      "spec": "03-catalogue.cy.ts",
+      "title": "CAT-05 Sorting by price, low to high",
+      "suite": "CAT - Browse the catalogue",
+      "state": "passed",
+      "duration": 643,
+      "attempts": 1
+    },
+    {
+      "spec": "03-catalogue.cy.ts",
+      "title": "CAT-06 Sorting by price, high to low",
+      "suite": "CAT - Browse the catalogue",
+      "state": "passed",
+      "duration": 423,
+      "attempts": 1
+    },
+    {
+      "spec": "03-catalogue.cy.ts",
+      "title": "CAT-07 The product page shows name, price, description and related items",
+      "suite": "CAT - Browse the catalogue",
+      "state": "passed",
+      "duration": 827,
+      "attempts": 1
+    },
+    {
+      "spec": "03-catalogue.cy.ts",
+      "title": "CAT-08 An out-of-stock product cannot be added to the cart",
+      "suite": "CAT - Browse the catalogue",
+      "state": "passed",
+      "duration": 773,
+      "attempts": 1
+    },
+    {
+      "spec": "03-catalogue.cy.ts",
+      "title": "CAT-09 Quantity cannot go above what is left in stock",
+      "suite": "CAT - Browse the catalogue",
+      "state": "passed",
+      "duration": 645,
+      "attempts": 1
+    },
+    {
+      "spec": "03-catalogue.cy.ts",
+      "title": "CAT-10 An unknown product id shows a not-found page",
+      "suite": "CAT - Browse the catalogue",
+      "state": "passed",
+      "duration": 283,
+      "attempts": 1
+    },
+    {
+      "spec": "03-catalogue.cy.ts",
+      "title": "CAT-11 A visitor who adds to cart is asked to sign in",
+      "suite": "CAT - Browse the catalogue",
+      "state": "passed",
+      "duration": 602,
+      "attempts": 1
+    },
+    {
+      "spec": "04-cart.cy.ts",
+      "title": "CART-01 Adding products updates the cart badge",
+      "suite": "CART - Shopping cart",
+      "state": "passed",
+      "duration": 969,
+      "attempts": 1
+    },
+    {
+      "spec": "04-cart.cy.ts",
+      "title": "CART-02 Increasing quantity recalculates line total and order total",
+      "suite": "CART - Shopping cart",
+      "state": "passed",
+      "duration": 844,
+      "attempts": 1
+    },
+    {
+      "spec": "04-cart.cy.ts",
+      "title": "CART-03 Quantity cannot go below 1",
+      "suite": "CART - Shopping cart",
+      "state": "passed",
+      "duration": 305,
+      "attempts": 1
+    },
+    {
+      "spec": "04-cart.cy.ts",
+      "title": "CART-04 Quantity cannot go above 10 per product",
+      "suite": "CART - Shopping cart",
+      "state": "passed",
+      "duration": 588,
+      "attempts": 1
+    },
+    {
+      "spec": "04-cart.cy.ts",
+      "title": "CART-05 Removing the last item empties the cart",
+      "suite": "CART - Shopping cart",
+      "state": "passed",
+      "duration": 595,
+      "attempts": 1
+    },
+    {
+      "spec": "04-cart.cy.ts",
+      "title": "CART-06 A valid coupon takes 10% off",
+      "suite": "CART - Shopping cart",
+      "state": "passed",
+      "duration": 969,
+      "attempts": 1
+    },
+    {
+      "spec": "04-cart.cy.ts",
+      "title": "CART-07 An unknown coupon code is rejected",
+      "suite": "CART - Shopping cart",
+      "state": "passed",
+      "duration": 759,
+      "attempts": 1
+    },
+    {
+      "spec": "04-cart.cy.ts",
+      "title": "CART-08 An expired coupon is rejected",
+      "suite": "CART - Shopping cart",
+      "state": "passed",
+      "duration": 491,
+      "attempts": 1
+    },
+    {
+      "spec": "04-cart.cy.ts",
+      "title": "CART-09 An empty cart shows guidance and a way back to the shop",
+      "suite": "CART - Shopping cart",
+      "state": "passed",
+      "duration": 386,
+      "attempts": 1
+    },
+    {
+      "spec": "04-cart.cy.ts",
+      "title": "CART-10 The cart survives a page reload",
+      "suite": "CART - Shopping cart",
+      "state": "passed",
+      "duration": 679,
+      "attempts": 1
+    },
+    {
+      "spec": "04-cart.cy.ts",
+      "title": "SHIP-01 An order of $99.98 pays $5.00 shipping (just below the threshold)",
+      "suite": "SHIP - Shipping fee rules",
+      "state": "passed",
+      "duration": 529,
+      "attempts": 1
+    },
+    {
+      "spec": "04-cart.cy.ts",
+      "title": "SHIP-02 An order of exactly $100.00 ships free (on the threshold)",
+      "suite": "SHIP - Shipping fee rules",
+      "state": "passed",
+      "duration": 541,
+      "attempts": 1
+    },
+    {
+      "spec": "04-cart.cy.ts",
+      "title": "SHIP-03 A discount that drops the order below $100 brings shipping back",
+      "suite": "SHIP - Shipping fee rules",
+      "state": "passed",
+      "duration": 985,
+      "attempts": 1
+    },
+    {
+      "spec": "04-cart.cy.ts",
+      "title": "SHIP-04 The FREESHIP coupon removes shipping below the threshold",
+      "suite": "SHIP - Shipping fee rules",
+      "state": "passed",
+      "duration": 741,
+      "attempts": 1
+    },
+    {
+      "spec": "05-checkout.cy.ts",
+      "title": "CHK-01 A customer can buy a product from catalogue to confirmation",
+      "suite": "CHK - Checkout",
+      "state": "passed",
+      "duration": 2679,
+      "attempts": 1
+    },
+    {
+      "spec": "05-checkout.cy.ts",
+      "title": "CHK-02 Required shipping fields are validated",
+      "suite": "CHK - Checkout",
+      "state": "passed",
+      "duration": 1130,
+      "attempts": 1
+    },
+    {
+      "spec": "05-checkout.cy.ts",
+      "title": "CHK-03 A 9-digit phone number is rejected",
+      "suite": "CHK - Checkout",
+      "state": "passed",
+      "duration": 1098,
+      "attempts": 1
+    },
+    {
+      "spec": "05-checkout.cy.ts",
+      "title": "CHK-04 An address shorter than 10 characters is rejected",
+      "suite": "CHK - Checkout",
+      "state": "passed",
+      "duration": 1123,
+      "attempts": 1
+    },
+    {
+      "spec": "05-checkout.cy.ts",
+      "title": "CHK-05 Paying by card is recorded on the order",
+      "suite": "CHK - Checkout",
+      "state": "passed",
+      "duration": 1431,
+      "attempts": 1
+    },
+    {
+      "spec": "05-checkout.cy.ts",
+      "title": "CHK-06 Checkout is blocked when the cart is empty",
+      "suite": "CHK - Checkout",
+      "state": "passed",
+      "duration": 289,
+      "attempts": 1
+    },
+    {
+      "spec": "05-checkout.cy.ts",
+      "title": "CHK-07 Buying the last units takes the product out of stock",
+      "suite": "CHK - Checkout",
+      "state": "passed",
+      "duration": 1403,
+      "attempts": 1
+    },
+    {
+      "spec": "06-orders.cy.ts",
+      "title": "ORD-01 A placed order appears in the order history",
+      "suite": "ORD - Order history and cancellation",
+      "state": "passed",
+      "duration": 970,
+      "attempts": 1
+    },
+    {
+      "spec": "06-orders.cy.ts",
+      "title": "ORD-02 A pending order can be cancelled and stock is returned",
+      "suite": "ORD - Order history and cancellation",
+      "state": "passed",
+      "duration": 896,
+      "attempts": 1
+    },
+    {
+      "spec": "06-orders.cy.ts",
+      "title": "ORD-03 A confirmed order can no longer be cancelled by the customer",
+      "suite": "ORD - Order history and cancellation",
+      "state": "passed",
+      "duration": 553,
+      "attempts": 1
+    },
+    {
+      "spec": "06-orders.cy.ts",
+      "title": "ORD-04 A customer cannot open another customer's order",
+      "suite": "ORD - Order history and cancellation",
+      "state": "passed",
+      "duration": 323,
+      "attempts": 1
+    },
+    {
+      "spec": "06-orders.cy.ts",
+      "title": "ORD-05 A customer with no orders sees an empty state",
+      "suite": "ORD - Order history and cancellation",
+      "state": "passed",
+      "duration": 296,
+      "attempts": 1
+    },
+    {
+      "spec": "06-orders.cy.ts",
+      "title": "ACC-01 Updating the profile changes the name shown in the header",
+      "suite": "ACC - Profile",
+      "state": "passed",
+      "duration": 1227,
+      "attempts": 1
+    },
+    {
+      "spec": "06-orders.cy.ts",
+      "title": "ACC-02 An invalid email is rejected",
+      "suite": "ACC - Profile",
+      "state": "passed",
+      "duration": 541,
+      "attempts": 1
+    },
+    {
+      "spec": "06-orders.cy.ts",
+      "title": "ACC-03 A phone number that does not start with 0 is rejected",
+      "suite": "ACC - Profile",
+      "state": "passed",
+      "duration": 546,
+      "attempts": 1
+    },
+    {
+      "spec": "07-admin.cy.ts",
+      "title": "ADM-01 A customer is refused access to the admin area",
+      "suite": "ADM - Back office",
+      "state": "passed",
+      "duration": 380,
+      "attempts": 1
+    },
+    {
+      "spec": "07-admin.cy.ts",
+      "title": "ADM-02 The overview reflects orders placed in the shop",
+      "suite": "ADM - Back office",
+      "state": "passed",
+      "duration": 936,
+      "attempts": 1
+    },
+    {
+      "spec": "07-admin.cy.ts",
+      "title": "ADM-03 A new product appears in the shop",
+      "suite": "ADM - Back office",
+      "state": "passed",
+      "duration": 1499,
+      "attempts": 1
+    },
+    {
+      "spec": "07-admin.cy.ts",
+      "title": "ADM-04 The product form rejects invalid values",
+      "suite": "ADM - Back office",
+      "state": "passed",
+      "duration": 1171,
+      "attempts": 1
+    },
+    {
+      "spec": "07-admin.cy.ts",
+      "title": "ADM-05 Editing a price changes it in the shop",
+      "suite": "ADM - Back office",
+      "state": "passed",
+      "duration": 1113,
+      "attempts": 1
+    },
+    {
+      "spec": "07-admin.cy.ts",
+      "title": "ADM-06 Deleting a product removes it from the shop",
+      "suite": "ADM - Back office",
+      "state": "passed",
+      "duration": 949,
+      "attempts": 1
+    },
+    {
+      "spec": "07-admin.cy.ts",
+      "title": "ADM-07 An order moves PENDING to CONFIRMED to SHIPPED to DELIVERED",
+      "suite": "ADM - Back office",
+      "state": "passed",
+      "duration": 1223,
+      "attempts": 1
+    },
+    {
+      "spec": "07-admin.cy.ts",
+      "title": "ADM-08 Skipping a state is refused by the server",
+      "suite": "ADM - Back office",
+      "state": "passed",
+      "duration": 320,
+      "attempts": 1
+    },
+    {
+      "spec": "07-admin.cy.ts",
+      "title": "ADM-09 Cancelling an order from the back office returns the stock",
+      "suite": "ADM - Back office",
+      "state": "passed",
+      "duration": 1003,
+      "attempts": 1
+    },
+    {
+      "spec": "08-api.cy.ts",
+      "title": "API-01 POST /api/auth/login returns 200, the user and a session cookie",
+      "suite": "API - Service contract",
+      "state": "passed",
+      "duration": 61,
+      "attempts": 1
+    },
+    {
+      "spec": "08-api.cy.ts",
+      "title": "API-02 POST /api/auth/login returns 401 for a wrong password",
+      "suite": "API - Service contract",
+      "state": "passed",
+      "duration": 38,
+      "attempts": 1
+    },
+    {
+      "spec": "08-api.cy.ts",
+      "title": "API-03 GET /api/products returns 12 products with the agreed fields",
+      "suite": "API - Service contract",
+      "state": "passed",
+      "duration": 21,
+      "attempts": 1
+    },
+    {
+      "spec": "08-api.cy.ts",
+      "title": "API-04 GET /api/cart returns 401 without a session",
+      "suite": "API - Service contract",
+      "state": "passed",
+      "duration": 15,
+      "attempts": 1
+    },
+    {
+      "spec": "08-api.cy.ts",
+      "title": "API-05 POST /api/orders returns 400 when the cart is empty",
+      "suite": "API - Service contract",
+      "state": "passed",
+      "duration": 17,
+      "attempts": 1
+    },
+    {
+      "spec": "08-api.cy.ts",
+      "title": "API-06 Admin endpoints return 403 to a customer",
+      "suite": "API - Service contract",
+      "state": "passed",
+      "duration": 20,
+      "attempts": 1
+    },
+    {
+      "spec": "09-navigation.cy.ts",
+      "title": "NAV-01 An unknown address shows the 404 page",
+      "suite": "NAV - Navigation and layout",
+      "state": "passed",
+      "duration": 441,
+      "attempts": 1
+    },
+    {
+      "spec": "09-navigation.cy.ts",
+      "title": "NAV-02 On a phone the navigation collapses into a menu",
+      "suite": "NAV - Navigation and layout",
+      "state": "passed",
+      "duration": 636,
+      "attempts": 1
+    },
+    {
+      "spec": "09-navigation.cy.ts",
+      "title": "NAV-03 A category on the home page opens the filtered catalogue",
+      "suite": "NAV - Navigation and layout",
+      "state": "passed",
+      "duration": 612,
+      "attempts": 1
+    }
+  ]
+}

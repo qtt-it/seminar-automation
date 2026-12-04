@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/api/auth/login",
+    "body": {
+      "username": "demo",
+      "password": "demo123"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "user": {
+        "username": "demo",
+        "name": "Demo Customer",
+        "email": "demo@minishop.test",
+        "phone": "0901234567",
+        "role": "customer"
+      }
+    }
+  }
+}

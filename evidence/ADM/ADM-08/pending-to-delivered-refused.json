@@ -1,0 +1,15 @@
+{
+  "request": {
+    "method": "PATCH",
+    "url": "/api/admin/orders/ORD-1001",
+    "body": {
+      "status": "DELIVERED"
+    }
+  },
+  "response": {
+    "status": 409,
+    "body": {
+      "message": "An order cannot go from PENDING to DELIVERED"
+    }
+  }
+}

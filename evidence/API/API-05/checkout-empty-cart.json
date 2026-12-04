@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/api/orders",
+    "body": {
+      "fullName": "A",
+      "phone": "0901234567",
+      "address": "8 Nguyen Van Trang",
+      "city": "HCM",
+      "payment": "COD"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "message": "Your cart is empty"
+    }
+  }
+}

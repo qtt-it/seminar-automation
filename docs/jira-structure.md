@@ -1,60 +1,57 @@
-# Cấu trúc quản lý test trên Jira
+# Quản lý test trên Jira
 
-Mô phỏng đúng cách tổ chức trong seminar: **Epic → User Story → Test case (sub-task)**.
+Project **seminar-testing** (key `SEM`) tại `quantrungthanh73.atlassian.net`.
+Board: https://quantrungthanh73.atlassian.net/jira/software/projects/SEM/boards
 
-## Đã tạo thật trên Jira
+Cấu trúc: **Epic → User story → Test case (sub-task)**.
 
-Project **seminar-testing** (key `SEM`) trên `quantrungthanh73.atlassian.net`.
-Mở board: https://quantrungthanh73.atlassian.net/jira/software/projects/SEM/boards
+## Đã có trên Jira
 
-| Jira key | Loại | Tên |
-|---|---|---|
-| SEM-1 | Epic | Automation Testing Seminar |
-| SEM-2 | Story | US01 - Login function |
-| SEM-3 | Story | US02 - View products |
-| SEM-4 | Story | US03 - Add to cart |
-| SEM-5 | Story | US04 - Checkout |
-| SEM-6 | Sub-task | ATS7 - Verify login successful |
-| SEM-7 | Sub-task | ATS8 - Verify login fail (locked out) |
-| SEM-8 | Sub-task | ATS8b - Verify login fail (invalid) |
-| SEM-9 | Sub-task | ATS9 - Verify product list displayed |
-| SEM-10 | Sub-task | ATS12 - Add product to cart |
-| SEM-11 | Sub-task | ATS15 - Verify checkout successful (e2e) |
+| Key | Loại | Tên trên Jira | Mã test case hiện tại |
+|---|---|---|---|
+| SEM-1 | Epic | Automation Testing Seminar | |
+| SEM-2 | Story | US01 - Login function | nhóm AUTH |
+| SEM-3 | Story | US02 - View products | nhóm CAT |
+| SEM-4 | Story | US03 - Add to cart | nhóm CART |
+| SEM-5 | Story | US04 - Checkout | nhóm CHK |
+| SEM-6 | Sub-task | ATS7 - Verify login successful | AUTH-01 |
+| SEM-7 | Sub-task | ATS8 - Verify login fail (locked out) | AUTH-02 |
+| SEM-8 | Sub-task | ATS8b - Verify login fail (invalid) | AUTH-03 |
+| SEM-9 | Sub-task | ATS9 - Verify product list displayed | CAT-01 |
+| SEM-10 | Sub-task | ATS12 - Add product to cart | CART-01 |
+| SEM-11 | Sub-task | ATS15 - Verify checkout successful (e2e) | CHK-01 |
 
-## Epic
+Sáu sub-task này mang mã cũ `ATS…`. Nên sửa tiêu đề cho khớp mã mới ở cột cuối. Riêng SEM-7: tiêu đề ghi "locked out" nhưng test thực tế là sai mật khẩu; test tài khoản bị khoá là AUTH-04.
 
-> **Automation Testing Seminar** — Xây dựng quy trình kiểm thử tự động end-to-end cho ứng dụng web do nhóm tự xây (Next.js).
+## Chưa có trên Jira: import bằng CSV
 
-## User Story & Test case
+Bộ test hiện có 74 test case thuộc 11 user story. Phần chưa có trên Jira (7 story mới và 68 test case) nằm trong [jira-import.csv](jira-import.csv), sinh tự động bằng `npm run evidence`.
 
-| User Story | Test case | Mô tả | Loại | File test |
-|---|---|---|---|---|
-| **US01 - Login function** | ATS7  | Đăng nhập đúng tài khoản `demo` / `demo123` | Positive | `tests/login.spec.ts` |
-|                           | ATS8  | Đăng nhập sai mật khẩu, hiện thông báo lỗi | Negative | `tests/login.spec.ts` |
-|                           | ATS8b | (chưa tự động hoá — dự phòng cho ca lỗi khác) | Negative | — |
-| **US02 - View products**  | ATS9  | Danh sách hiển thị đủ 6 sản phẩm | Positive | `tests/products.spec.ts` |
-| **US03 - Add to cart**    | ATS12 | Thêm sản phẩm thì số trên giỏ hàng tăng | Positive | `tests/products.spec.ts` |
-| **US04 - Checkout**       | ATS15 | Thanh toán thành công (end-to-end) | Positive | `tests/checkout.spec.ts` |
+Cách import:
 
-> Lưu ý: tiêu đề ATS8 trên Jira ghi "locked out" theo bài demo gốc, nhưng ứng dụng tự xây không có tài khoản bị khoá, nên test ATS8 kiểm tra **sai mật khẩu**. ATS8b hiện chưa có test tự động — nếu cần đủ 6/6 thì bổ sung một ca lỗi nữa (ví dụ để trống mật khẩu).
+1. Jira → biểu tượng bánh răng → **System** → **External system import** → **CSV**.
+2. Chọn `docs/jira-import.csv`, project đích `SEM`.
+3. Ghép cột: `Issue Id` → Issue Id, `Parent Id` → Parent Id, `Parent` → Parent, `Issue Type`, `Summary`, `Description`, `Priority`, `Labels`.
+4. Chạy import, rồi mở board kiểm tra.
 
-## Các field nên điền trên mỗi test case (sub-task)
+Cách đọc file: dòng `Story` có `Parent` là `SEM-1` (Epic). Dòng `Sub-task` thuộc story mới thì trỏ tới story đó qua `Parent Id`; thuộc story đã có thì ghi thẳng key (`SEM-2` … `SEM-5`) ở cột `Parent`.
 
-- **Summary**: ví dụ "ATS7 - Verify login successful"
-- **Description / Test steps**: các bước thực hiện
-- **Expected result**: kết quả mong đợi
-- **Priority**: High / Medium / Low
-- **Status**: To Do → In Progress → Done
-- **Labels**: `automation`, `regression`
-- (Khi demo) đính kèm **screenshot/report** từ Playwright làm evidence.
+Sau khi import, điền key Jira mới vào `scripts/catalogue.mjs` rồi chạy lại `npm run evidence` để ma trận truy vết hiện đủ key.
 
-## Traceability (truy vết)
+## Mỗi test case trên Jira có gì
 
-Mỗi nhánh Git / commit đặt kèm key Jira để liên kết code ↔ yêu cầu:
+- **Summary:** mã và tên, ví dụ `SHIP-03 - A discount that drops the order below $100 brings shipping back`.
+- **Description:** kỹ thuật thiết kế, loại positive hay negative, file test, các điểm kiểm chứng, thư mục evidence, kết quả lần chạy gần nhất.
+- **Priority**, **Labels** `automation`, `regression`.
+- Khi demo: đính kèm ảnh trong `evidence/<NHÓM>/<MÃ>/` vào issue.
+
+## Truy vết với Git
+
+Tên nhánh và commit mang key Jira để Jira tự liên kết với mã:
 
 ```
-git checkout -b ATS7-login-successful
-git commit -m "ATS7 - add login successful test"
+git checkout -b feature/SEM-12-cypress-multipage-suite
+git commit -m "SEM-12 Add Cypress suite with annotated evidence"
 ```
 
-Branch chứa key → trên Jira thấy ngay commit liên quan → chứng minh test case đã được tự động hóa.
+Ma trận đầy đủ từ story tới kết quả: [traceability-matrix.md](traceability-matrix.md).

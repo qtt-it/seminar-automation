@@ -17,46 +17,50 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    name: Playwright
+  cypress:
+    name: Cypress suite (74 cases)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium chromium-headless-shell
+      - name: Type-check the tests
+        run: npm run typecheck
 
-      - name: Run end-to-end tests
-        run: npx playwright test
+      - name: Build the app
+        run: npm run build
 
-      # Evidence and the HTML report are produced on every run, pass or fail.
-      - name: Build Pages site
+      - name: Run Cypress against the built app
+        run: npm run test:only
+
+      # Evidence and reports are produced on every run, pass or fail.
+      - name: Build evidence index and site
         if: ${{ !cancelled() }}
-        run: node scripts/build-pages.mjs
+        run: npm run evidence && node scripts/build-site.mjs
 
-      - name: Upload Playwright report
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-report
-          path: playwright-report/
-          retention-days: 14
-
-      - name: Upload evidence screenshots
+      - name: Upload evidence (red-box screenshots)
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: evidence
           path: evidence/
-          retention-days: 14
+          retention-days: 30
+
+      - name: Upload Cypress report and videos
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-report
+          path: reports/
+          retention-days: 30
 
       - name: Upload Pages artifact
         if: ${{ !cancelled() }}
@@ -64,9 +68,41 @@ jobs:
         with:
           path: site/
 
+  compare:
+    name: Selenium vs Cypress vs Playwright
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium chromium-headless-shell
+
+      - run: npm run build
+
+      - name: Run the same 3 scenarios with each tool
+        run: npm run compare:serve
+
+      - name: Publish the measurements in the job summary
+        if: ${{ !cancelled() }}
+        run: cat reports/tool-comparison.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: tool-comparison
+          path: reports/tool-comparison.*
+
   deploy:
     name: Deploy evidence site
-    needs: test
+    needs: cypress
     if: ${{ github.ref == 'refs/heads/main' && !cancelled() }}
     runs-on: ubuntu-latest
     environment:

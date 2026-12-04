@@ -2,19 +2,41 @@
   "name": "seminar-automation",
   "version": "1.0.0",
   "private": true,
-  "description": "Web automation testing seminar - mini shop app + Playwright e2e with annotated evidence",
-  "workspaces": ["apps/*"],
+  "description": "Web automation testing seminar: a multi-page shop app tested with Cypress, with annotated evidence, CI and a Selenium/Playwright/Cypress comparison",
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
-    "dev": "npm run dev -w apps/web",
+    "dev": "npm run dev -w apps/web -- -p 3100",
     "build": "npm run build -w apps/web",
-    "start": "npm run start -w apps/web",
-    "test": "playwright test",
-    "report": "playwright show-report",
-    "install:browsers": "playwright install chromium"
+    "start": "npm run start -w apps/web -- -p 3100",
+    "cy:open": "cypress open --e2e",
+    "cy:run": "cypress run",
+    "test": "npm run build && start-server-and-test start http://localhost:3100 cy:run && npm run evidence",
+    "test:only": "start-server-and-test start http://localhost:3100 cy:run",
+    "evidence": "node scripts/build-evidence.mjs",
+    "typecheck": "tsc -p cypress/tsconfig.json",
+    "compare": "node scripts/compare-tools.mjs",
+    "compare:serve": "start-server-and-test start http://localhost:3100 compare",
+    "report": "sh scripts/build-report-pdf.sh"
   },
-  "keywords": ["automation", "testing", "playwright", "seminar"],
+  "keywords": [
+    "automation",
+    "testing",
+    "cypress",
+    "selenium",
+    "playwright",
+    "seminar"
+  ],
   "license": "MIT",
   "devDependencies": {
-    "@playwright/test": "^1.49.1"
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^20.19.43",
+    "cypress": "^16.5.0",
+    "cypress-mochawesome-reporter": "^5.0.0",
+    "pptxgenjs": "^4.0.1",
+    "selenium-webdriver": "^4.51.0",
+    "start-server-and-test": "^3.0.13",
+    "typescript": "^5.9.3"
   }
 }

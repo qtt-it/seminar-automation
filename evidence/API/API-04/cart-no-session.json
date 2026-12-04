@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/api/cart",
+    "body": null
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "message": "Please sign in to continue"
+    }
+  }
+}
