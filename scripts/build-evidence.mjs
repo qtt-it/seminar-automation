@@ -2,7 +2,8 @@
 //   evidence/README.md + evidence/index.html   evidence per test case
 //   docs/test-cases.md                          the test case catalogue
 //   docs/traceability-matrix.md                 story -> case -> spec -> evidence -> result
-//   docs/jira-import.csv                        stories and test cases, ready for Jira CSV import
+//   docs/jira-import.csv                        what an existing SEM project is missing, for Jira CSV import
+//   docs/jira-import-full.csv                   epic, all stories and all test cases, for an empty project
 // Inputs: cypress/e2e/*.cy.ts (ids and titles), evidence/ (files), reports/results.json (results).
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -176,5 +177,20 @@ for (const m of byModule) {
   }
 }
 writeFileSync("docs/jira-import.csv", rows.map((r) => r.map(q).join(",")).join("\n") + "\n");
+
+// The same content for an empty Jira project: the epic, every story, every test case.
+const full = [["Issue Id", "Parent Id", "Issue Type", "Summary", "Description", "Priority", "Labels"]];
+let k = 1;
+const epicId = String(k++);
+full.push([epicId, "", "Epic", "Automation Testing Seminar", "End-to-end automated testing of the MiniShop web app with Cypress. Repository: https://github.com/qtt-it/seminar-automation", "High", "automation"]);
+for (const m of byModule) {
+  const storyId = String(k++);
+  full.push([storyId, epicId, "Story", `${m.story} - ${m.name}`, `Automated in cypress/e2e/${m.spec}. ${m.cases.length} test cases.`, "High", "automation"]);
+  for (const c of m.cases) {
+    const desc = `Technique: ${c.technique}\nType: ${c.type === "P" ? "Positive" : "Negative"}\nAutomated: cypress/e2e/${c.spec}\nCheckpoints:\n${c.steps.map((x, i) => `${i + 1}. ${x}`).join("\n") || "- see JSON evidence"}\nEvidence: evidence/${c.module}/${c.id}/\nLast result: ${c.state}`;
+    full.push([String(k++), storyId, "Sub-task", `${c.id} - ${c.title}`, desc, c.priority, "automation regression"]);
+  }
+}
+writeFileSync("docs/jira-import-full.csv", full.map((r) => r.map(q).join(",")).join("\n") + "\n");
 
 console.log(`evidence: ${cases.length} cases, ${passed} passed, ${failed} failed, ${shots} screenshots, ${rows.length - 1} Jira rows`);
