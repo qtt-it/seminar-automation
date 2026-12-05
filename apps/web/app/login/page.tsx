@@ -46,9 +46,9 @@ function LoginForm() {
         <p className="eyebrow">Welcome back</p>
         <h2 className="mt-2 text-3xl font-semibold leading-tight">Sign in to see your cart and track your orders.</h2>
         <dl className="mt-6 space-y-2 text-sm text-muted" data-testid="demo-accounts">
-          <div className="flex gap-2"><dt className="w-20 font-semibold text-ink">Customer</dt><dd>demo / demo123</dd></div>
-          <div className="flex gap-2"><dt className="w-20 font-semibold text-ink">Admin</dt><dd>admin / admin123</dd></div>
-          <div className="flex gap-2"><dt className="w-20 font-semibold text-ink">Locked</dt><dd>locked / locked123</dd></div>
+          <div className="flex gap-2"><dt className="w-20 font-semibold text-ink">Customer</dt><dd>demo</dd></div>
+          <div className="flex gap-2"><dt className="w-20 font-semibold text-ink">Admin</dt><dd>admin</dd></div>
+          <div className="flex gap-2"><dt className="w-20 font-semibold text-ink">Locked</dt><dd>locked</dd></div>
         </dl>
       </div>
       <div className="panel p-6 sm:p-8">
