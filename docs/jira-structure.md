@@ -1,7 +1,7 @@
 # Managing the tests in Jira
 
 Project **seminar-testing** (key `SEM`) on `quantrungthanh73.atlassian.net`.
-Board: https://quantrungthanh73.atlassian.net/jira/software/projects/SEM/boards
+Board: https://quantrungthanh73.atlassian.net/jira/software/projects/SEM/boards/3
 
 Structure: **Epic → User story → Test case (sub-task)**.
 
